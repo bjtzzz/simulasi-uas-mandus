@@ -1,0 +1,2224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MANAJEMEN QUEST — Latihan Soal Ch. 7–15</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka (Chunky Scrapbook Display), Playfair Display (Ornate Pill Labels), Plus Jakarta Sans (Clean Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-sage: #546F4E;
+      --bg-sage-dark: #42593D;
+      --coral-main: #F16A52;
+      --coral-dark: #D6523B;
+      --cream-card: #FFF8EE;
+      --cream-yellow: #FDF3CE;
+      --crimson-panel: #9E2429;
+      --crimson-dark: #7B191D;
+      --cobalt-blue: #1A3FB5;
+      --mustard-yellow: #F7CA44;
+      --ink-dark: #231F20;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-sage);
+      background-image: 
+        radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 0),
+        linear-gradient(135deg, rgba(255,255,255,0.03) 25%, transparent 25%),
+        linear-gradient(225deg, rgba(0,0,0,0.04) 25%, transparent 25%);
+      background-size: 24px 24px, 64px 64px, 64px 64px;
+      color: var(--ink-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Fredoka', sans-serif;
+      letter-spacing: 0.01em;
+    }
+
+    .font-pill {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Sticker Shadow & Cutout Borders */
+    .sticker-box {
+      border: 4px solid #FFFDF9;
+      box-shadow: 0 8px 0 rgba(25, 38, 22, 0.28), 0 14px 24px rgba(0, 0, 0, 0.18);
+    }
+
+    .sticker-pill {
+      background: #FFFDF9;
+      border: 2.5px solid #1E293B;
+      box-shadow: 3px 4px 0 #1E293B;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .sticker-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 4px 6px 0 #1E293B;
+    }
+
+    .sticker-tag-blue {
+      background: var(--cobalt-blue);
+      color: #FFFFFF;
+      border: 3px solid #FFFDF9;
+      box-shadow: 0 5px 0 rgba(0,0,0,0.22);
+    }
+
+    /* Postage Stamp Card Aesthetic */
+    .stamp-card {
+      position: relative;
+      background-color: var(--cream-card);
+      border-radius: 20px;
+      box-shadow: 0 10px 0 rgba(25, 38, 22, 0.3), 0 18px 30px rgba(0,0,0,0.2);
+      border: 3px solid #F0DFB8;
+    }
+
+    .stamp-perforation-top,
+    .stamp-perforation-bottom {
+      height: 11px;
+      width: 100%;
+      background-image: radial-gradient(circle at 10px 5.5px, var(--bg-sage) 4.2px, transparent 4.8px);
+      background-size: 20px 11px;
+      background-repeat: repeat-x;
+    }
+
+    /* Option Button Styling */
+    .option-btn {
+      background: #FFFFFF;
+      border: 2.5px solid #E5D6B5;
+      box-shadow: 0 4px 0 #DFCFA9;
+      transition: all 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--cobalt-blue);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 var(--cobalt-blue);
+      background: #F5F8FF;
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--cobalt-blue);
+    }
+
+    .option-correct {
+      background: #ECFDF5 !important;
+      border-color: #15803D !important;
+      box-shadow: 0 5px 0 #15803D !important;
+      color: #14532D !important;
+    }
+
+    .option-wrong {
+      background: #FEF2F2 !important;
+      border-color: #B91C1C !important;
+      box-shadow: 0 5px 0 #B91C1C !important;
+      color: #7F1D1D !important;
+    }
+
+    .option-dimmed {
+      opacity: 0.62;
+    }
+
+    /* Floating Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
+      50% { transform: translateY(-5px) rotate(var(--rot, 0deg)); }
+    }
+
+    .star-sticker {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.96) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .animate-pop {
+      animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.12);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #F7CA44;
+      border-radius: 999px;
+      border: 2px solid #546F4E;
+    }
+  </style>
+</head>
+<body class="py-4 px-3 sm:px-6 lg:px-8">
+
+  <!-- Decorative Background Cutout Stars (Scrapbook Style) -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+    <!-- Top Right Yellow Star -->
+    <svg class="star-sticker w-14 h-14 sm:w-20 sm:h-20 text-[#F7CA44] absolute -top-2 right-3 sm:right-10 drop-shadow-md" style="--rot: 12deg;" viewBox="0 0 100 100" fill="currentColor">
+      <path d="M50 5 L63 35 L95 38 L71 59 L78 91 L50 74 L22 91 L29 59 L5 38 L37 35 Z" stroke="#FFFDF9" stroke-width="5" stroke-linejoin="round"/>
+    </svg>
+    <!-- Mid Left Coral Cutout Star -->
+    <svg class="star-sticker w-12 h-12 sm:w-16 sm:h-16 text-[#F16A52] absolute top-1/2 -left-4 drop-shadow-md" style="--rot: -18deg; animation-delay: 1s;" viewBox="0 0 100 100" fill="currentColor">
+      <path d="M50 5 L63 35 L95 38 L71 59 L78 91 L50 74 L22 91 L29 59 L5 38 L37 35 Z" stroke="#FFFDF9" stroke-width="5" stroke-linejoin="round"/>
+    </svg>
+    <!-- Bottom Right Yellow Star -->
+    <svg class="star-sticker w-14 h-14 sm:w-20 sm:h-20 text-[#F7CA44] absolute bottom-4 right-4 drop-shadow-md" style="--rot: -10deg; animation-delay: 2s;" viewBox="0 0 100 100" fill="currentColor">
+      <path d="M50 5 L63 35 L95 38 L71 59 L78 91 L50 74 L22 91 L29 59 L5 38 L37 35 Z" stroke="#FFFDF9" stroke-width="5" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <!-- Main Container -->
+  <div class="relative z-10 max-w-5xl mx-auto space-y-5">
+
+    <!-- TOP CORAL HERO BANNER -->
+    <header class="relative bg-[#F16A52] rounded-3xl sticker-box p-5 sm:p-7 text-white">
+      <!-- Top Left Cobalt Sticker Badge -->
+      <div class="inline-flex items-center gap-2 sticker-tag-blue px-3.5 py-1 rounded-xl text-xs sm:text-sm font-bold tracking-wide -rotate-2 mb-3 shadow">
+        <span>★ PART 4, 5 & 6: ORGANIZING • LEADING • CONTROLLING</span>
+      </div>
+
+      <!-- Top Right Decorative Stickers -->
+      <div class="hidden md:flex items-center gap-2 absolute top-5 right-6">
+        <div class="bg-[#1A3FB5] text-white font-display text-lg px-3.5 py-1.5 rounded-xl border-2 border-white rotate-3 shadow-md">
+          CH. 7–15
+        </div>
+        <div class="bg-[#F7CA44] text-[#231F20] font-extrabold text-xs px-3 py-2 rounded-full border-2 border-white -rotate-3 shadow-md">
+          72 SOAL + 18 KASUS
+        </div>
+      </div>
+
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+        <div>
+          <h1 class="font-display text-3xl sm:text-5xl text-white drop-shadow-[0_3px_0_rgba(35,31,32,0.45)] leading-tight">
+            MANAJEMEN QUEST!
+          </h1>
+          <p class="text-white/95 text-sm sm:text-base max-w-2xl mt-1.5 font-medium leading-relaxed">
+            Arena latihan soal lengkap dari <strong>Organization Structure, Change & Innovation, HRM & Diversity, Individual Behavior, Leadership, Motivation, Communication, Teams,</strong> hingga <strong>Quality & Performance Control</strong>.
+          </p>
+        </div>
+
+        <!-- Score, Streak, Sound & Badges HUD -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 shrink-0">
+          <div class="bg-[#9E2429] border-2 border-[#FFFDF9] rounded-2xl px-3.5 py-2 flex items-center gap-2 shadow">
+            <span class="text-[#F7CA44] text-lg">★</span>
+            <div>
+              <div class="text-[10px] uppercase tracking-wider text-white/80 font-bold">XP Skor</div>
+              <div id="hud-score" class="text-base sm:text-lg font-extrabold leading-none">0</div>
+            </div>
+          </div>
+
+          <div class="bg-[#1A3FB5] border-2 border-[#FFFDF9] rounded-2xl px-3.5 py-2 flex items-center gap-2 shadow">
+            <span class="text-[#F7CA44] text-lg">⚡</span>
+            <div>
+              <div class="text-[10px] uppercase tracking-wider text-white/80 font-bold">Combo</div>
+              <div id="hud-streak" class="text-base sm:text-lg font-extrabold leading-none">0x</div>
+            </div>
+          </div>
+
+          <button onclick="toggleSound()" id="btn-sound-toggle" title="Efek Suara" class="bg-[#FFF8EE] hover:bg-white text-[#231F20] border-2 border-[#231F20] rounded-2xl px-3 py-2.5 shadow font-extrabold text-xs sm:text-sm transition transform hover:-translate-y-0.5 cursor-pointer">
+            🔊
+          </button>
+
+          <button onclick="openStickersModal()" class="bg-[#F7CA44] hover:bg-[#fbd45b] text-[#231F20] border-2 border-[#FFFDF9] rounded-2xl px-3.5 py-2 flex items-center gap-2 shadow font-extrabold text-xs sm:text-sm transition transform hover:-translate-y-0.5 cursor-pointer">
+            <span>🏅</span>
+            <span>Stiker (<span id="hud-badges-count">0</span>/9)</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- CHAPTER FILTER & MODE BAR (Crimson Panel) -->
+    <section class="bg-[#9E2429] rounded-3xl sticker-box p-4 sm:p-5 text-white">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-3.5">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="sticker-pill text-[#1A3FB5] font-pill italic font-bold text-base sm:text-lg px-4 py-0.5 rounded-full -rotate-1">
+            Pilih Topik Bab
+          </span>
+          <span id="bank-count-label" class="text-xs sm:text-sm text-white/90 font-semibold">
+            Menampilkan 72 soal pilihan ganda
+          </span>
+        </div>
+
+        <!-- Game Mode Tabs -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="switchGameMode('quiz')" id="mode-btn-quiz" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold border-2 transition cursor-pointer bg-[#F7CA44] text-[#231F20] border-white shadow">
+            📝 Pilihan Ganda (72)
+          </button>
+          <button onclick="switchGameMode('case')" id="mode-btn-case" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold border-2 transition cursor-pointer bg-[#7B191D] text-white border-white/40 hover:border-white">
+            💡 Studi Kasus & Esai (18)
+          </button>
+        </div>
+      </div>
+
+      <!-- Chapter Pills (All + Ch 7 to Ch 15) -->
+      <div id="chapter-filters" class="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-2">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- Session Length & Shuffle Controls (Only for Quiz Mode) -->
+      <div id="quiz-controls-bar" class="mt-3.5 pt-3.5 border-t border-white/15 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-bold text-white/90">Jumlah Soal:</span>
+          <button onclick="setSessionLimit(10)" data-limit="10" class="limit-btn px-2.5 py-1 rounded-lg font-bold bg-white/15 hover:bg-white/25 transition cursor-pointer">10 Soal</button>
+          <button onclick="setSessionLimit(25)" data-limit="25" class="limit-btn px-2.5 py-1 rounded-lg font-bold bg-white/15 hover:bg-white/25 transition cursor-pointer">25 Soal</button>
+          <button onclick="setSessionLimit(0)" data-limit="0" class="limit-btn px-2.5 py-1 rounded-lg font-bold bg-[#F7CA44] text-[#231F20] transition cursor-pointer">Semua Soal</button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="toggleShuffle()" id="btn-shuffle" class="px-3 py-1 rounded-lg font-bold bg-[#1A3FB5] border border-white/60 hover:bg-[#244ed1] transition cursor-pointer flex items-center gap-1.5">
+            <span>🔀</span> <span id="shuffle-text">Acak Soal: ON</span>
+          </button>
+          <button onclick="startNewSession()" class="px-3 py-1 rounded-lg font-bold bg-[#F16A52] border border-white/80 hover:bg-[#d6523b] transition cursor-pointer">
+            ↻ Mulai Ulang
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN PLAYABLE ARENA: MULTIPLE CHOICE QUIZ -->
+    <main id="arena-quiz" class="stamp-card overflow-hidden">
+      <div class="stamp-perforation-top"></div>
+
+      <div class="p-5 sm:p-8">
+        <!-- Progress Header inside Card -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="q-chapter-badge" class="sticker-pill text-[#9E2429] font-pill italic font-bold text-sm sm:text-base px-3.5 py-0.5 rounded-full">
+              Chapter 7
+            </span>
+            <span id="q-type-badge" class="bg-[#1A3FB5] text-white text-xs font-bold px-2.5 py-1 rounded-lg">
+              Konsep Dasar
+            </span>
+          </div>
+
+          <div class="flex items-center gap-3 text-xs sm:text-sm font-extrabold text-[#231F20]">
+            <span id="q-counter">Soal 1 / 72</span>
+            <span class="text-[#42593D] bg-[#FDF3CE] px-2.5 py-0.5 rounded-lg border border-[#E5D6B5]" id="q-accuracy-live">Akurasi: 0%</span>
+          </div>
+        </div>
+
+        <!-- Visual Progress Bar -->
+        <div class="w-full h-3.5 bg-[#E9DCB9] rounded-full overflow-hidden mb-6 border border-[#D8C79E]">
+          <div id="q-progress-bar" class="h-full bg-[#F16A52] transition-all duration-300 rounded-full" style="width: 5%;"></div>
+        </div>
+
+        <!-- Question Container -->
+        <div id="question-stage" class="animate-pop">
+          <div class="bg-[#FDF3CE]/70 border-2 border-[#E7D8B5] rounded-2xl p-4 sm:p-6 mb-5 shadow-sm">
+            <p id="question-text" class="text-base sm:text-lg font-bold text-[#1E1B18] leading-relaxed">
+              Memuat soal...
+            </p>
+          </div>
+
+          <!-- Multiple Choice Options -->
+          <div id="options-container" class="grid grid-cols-1 gap-3">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Instant Feedback & Textbook Explanation Box -->
+          <div id="explanation-box" class="hidden mt-6 rounded-2xl border-2 p-4 sm:p-5 animate-pop">
+            <div class="flex items-start gap-3">
+              <div id="exp-icon" class="text-2xl shrink-0 mt-0.5">✅</div>
+              <div class="space-y-1.5 flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 id="exp-title" class="font-extrabold text-base sm:text-lg">Jawaban Tepat!</h3>
+                  <span id="exp-concept-tag" class="text-xs font-bold px-2.5 py-0.5 rounded-md bg-white/85 border border-current">
+                    Konsep Kunci
+                  </span>
+                </div>
+                <p id="exp-text" class="text-sm sm:text-base leading-relaxed font-medium"></p>
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-black/10 flex justify-end">
+              <button onclick="nextQuestion()" id="btn-next-q" class="bg-[#1A3FB5] hover:bg-[#143291] text-white font-extrabold px-5 py-2.5 rounded-xl border-2 border-white shadow-md transition transform hover:-translate-y-0.5 cursor-pointer flex items-center gap-2 text-sm sm:text-base">
+                <span>Soal Berikutnya</span>
+                <span>→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- End of Session Summary View -->
+        <div id="summary-stage" class="hidden animate-pop space-y-6">
+          <div class="bg-[#F16A52] text-white rounded-2xl p-6 border-4 border-white shadow-md text-center relative overflow-hidden">
+            <div class="inline-block bg-[#F7CA44] text-[#231F20] font-extrabold text-xs px-3 py-1 rounded-full mb-2">
+              SESI LATIHAN SELESAI ★
+            </div>
+            <h2 class="font-display text-3xl sm:text-4xl tracking-wide mb-1">HASIL EVALUASI BELAJARMU</h2>
+            <p id="summary-subtitle" class="text-white/95 text-sm sm:text-base font-medium">
+              Kerja bagus! Cek rincian penguasaan materi per bab di bawah ini.
+            </p>
+
+            <div class="grid grid-cols-3 gap-3 max-w-lg mx-auto mt-5">
+              <div class="bg-[#9E2429] rounded-xl p-3 border border-white/40">
+                <div class="text-xs text-white/80 font-bold">Benar</div>
+                <div id="sum-correct" class="text-2xl font-extrabold text-[#F7CA44]">0</div>
+              </div>
+              <div class="bg-[#9E2429] rounded-xl p-3 border border-white/40">
+                <div class="text-xs text-white/80 font-bold">Akurasi</div>
+                <div id="sum-accuracy" class="text-2xl font-extrabold text-white">0%</div>
+              </div>
+              <div class="bg-[#9E2429] rounded-xl p-3 border border-white/40">
+                <div class="text-xs text-white/80 font-bold">Best Combo</div>
+                <div id="sum-streak" class="text-2xl font-extrabold text-[#F7CA44]">0x</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chapter Mastery Breakdown -->
+          <div class="bg-white rounded-2xl p-5 border-2 border-[#E6D6B3]">
+            <h3 class="font-extrabold text-[#231F20] text-base sm:text-lg mb-3 flex items-center gap-2">
+              <span>📊</span> Rincian Penguasaan per Chapter
+            </h3>
+            <div id="chapter-breakdown-list" class="space-y-3">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button id="btn-retry-wrong" onclick="retryWrongQuestions()" class="hidden bg-[#9E2429] hover:bg-[#7B191D] text-white font-extrabold px-5 py-3 rounded-xl border-2 border-white shadow cursor-pointer text-sm sm:text-base">
+              🔁 Ulangi Soal yang Salah (<span id="wrong-count-btn">0</span>)
+            </button>
+            <button onclick="startNewSession()" class="bg-[#1A3FB5] hover:bg-[#143291] text-white font-extrabold px-6 py-3 rounded-xl border-2 border-white shadow cursor-pointer text-sm sm:text-base">
+              🎲 Latihan Sesi Baru
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stamp-perforation-bottom"></div>
+    </main>
+
+    <!-- SECONDARY ARENA: CASE STUDY / ESSAY DRILL MODE -->
+    <section id="arena-case" class="hidden stamp-card overflow-hidden">
+      <div class="stamp-perforation-top"></div>
+      <div class="p-5 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="sticker-pill text-[#1A3FB5] font-pill italic font-bold text-base px-4 py-0.5 rounded-full">
+              Drill Studi Kasus & Esai Ujian
+            </span>
+            <p class="text-xs sm:text-sm text-[#4A4338] mt-2 font-medium">
+              Baca skenario manajerial berikut, susun poin jawabanmu, lalu buka <strong>Rubrik Kunci Jawaban</strong> untuk mengecek kelengkapan analisismu.
+            </p>
+          </div>
+          <div class="text-sm font-extrabold bg-[#F7CA44] text-[#231F20] px-3.5 py-1.5 rounded-xl border-2 border-[#231F20]">
+            Kasus <span id="case-counter">1 / 18</span>
+          </div>
+        </div>
+
+        <div id="case-card-body" class="bg-white border-2 border-[#E6D6B3] rounded-2xl p-5 sm:p-6 space-y-4 shadow-sm animate-pop">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="case-chapter-tag" class="bg-[#9E2429] text-white text-xs font-extrabold px-3 py-1 rounded-lg">Chapter 7</span>
+            <span id="case-topic-tag" class="bg-[#1A3FB5] text-white text-xs font-bold px-3 py-1 rounded-lg">Struktur Organisasi</span>
+          </div>
+
+          <h3 id="case-title" class="text-lg sm:text-xl font-extrabold text-[#1E1B18]">Judul Kasus</h3>
+          <p id="case-scenario" class="text-sm sm:text-base text-[#2E2924] leading-relaxed"></p>
+
+          <div class="bg-[#FDF3CE] border-l-4 border-[#F16A52] p-3.5 rounded-r-xl">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-[#9E2429] mb-1">Pertanyaan Analisis:</div>
+            <p id="case-prompt" class="text-sm sm:text-base font-bold text-[#231F20]"></p>
+          </div>
+
+          <!-- Optional User Scratchpad -->
+          <div>
+            <label for="case-notes" class="block text-xs font-bold text-[#5C5346] mb-1">Catatan Jawabanmu (Opsional — untuk latihan menyusun poin esai):</label>
+            <textarea id="case-notes" rows="3" placeholder="Tulis poin-poin analisismu di sini sebelum membuka rubrik kunci jawaban..." class="w-full rounded-xl border-2 border-[#E2D5B7] p-3 text-sm focus:outline-none focus:border-[#1A3FB5] bg-[#FFFDF9]"></textarea>
+          </div>
+
+          <!-- Reveal Answer Button & Navigation -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <button onclick="toggleCaseRubric()" id="btn-reveal-case" class="bg-[#F16A52] hover:bg-[#d6523b] text-white font-extrabold px-5 py-2.5 rounded-xl border-2 border-[#231F20] shadow transition transform hover:-translate-y-0.5 cursor-pointer text-sm">
+              🔍 Buka Rubrik Kunci Jawaban
+            </button>
+
+            <div class="flex items-center gap-2">
+              <button onclick="prevCase()" class="px-3.5 py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-[#FFF8EE] hover:bg-[#FDF3CE] border-2 border-[#231F20] cursor-pointer">
+                ← Sebelumnya
+              </button>
+              <button onclick="nextCase()" class="px-3.5 py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-[#1A3FB5] hover:bg-[#143291] text-white border-2 border-[#231F20] cursor-pointer">
+                Kasus Berikutnya →
+              </button>
+            </div>
+          </div>
+
+          <!-- Rubric Answer Box -->
+          <div id="case-rubric-box" class="hidden mt-4 bg-[#ECFDF5] border-2 border-[#15803D] rounded-2xl p-4 sm:p-5 space-y-3 animate-pop">
+            <div class="flex items-center justify-between">
+              <h4 class="font-extrabold text-[#14532D] text-sm sm:text-base flex items-center gap-2">
+                <span>✅</span> Poin Kunci & Jawaban Model (Daft)
+              </h4>
+              <button onclick="markCaseMastered()" id="btn-mark-case" class="text-xs font-extrabold bg-[#15803D] text-white px-3 py-1 rounded-lg hover:bg-[#166534] cursor-pointer">
+                ✓ Tandai Paham (+25 XP)
+              </button>
+            </div>
+            <ul id="case-rubric-list" class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-[#14532D] font-medium">
+              <!-- Populated by JS -->
+            </ul>
+            <div class="bg-white/80 rounded-xl p-3 border border-[#15803D]/30 text-xs sm:text-sm text-[#1E293B]">
+              <strong class="text-[#14532D]">Contoh Paragraf Jawaban Ujian:</strong>
+              <p id="case-model-answer" class="mt-1 leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="stamp-perforation-bottom"></div>
+    </section>
+
+    <!-- FOOTER / QUICK CHEAT SHEET SUMMARY -->
+    <footer class="text-center text-white/85 text-xs sm:text-sm py-2 font-medium">
+      <span>MANAJEMEN QUEST • Materi Richard L. Daft (Chapter 7 – Chapter 15) • Gunakan tombol <strong>1–4 / A–D</strong> & <strong>Enter</strong> di keyboard untuk latihan cepat!</span>
+    </footer>
+  </div>
+
+  <!-- STICKER COLLECTION MODAL -->
+  <div id="stickers-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-[#FFF8EE] border-4 border-white rounded-3xl max-w-2xl w-full p-5 sm:p-7 shadow-2xl animate-pop max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b-2 border-[#E6D6B3] pb-3 mb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">🏅</span>
+          <div>
+            <h2 class="font-display text-2xl text-[#9E2429]">KOLEKSI STIKER BAB 7–15</h2>
+            <p class="text-xs text-[#5C5346] font-semibold">Jawab minimal 5 soal dengan benar pada setiap chapter untuk membuka stiker!</p>
+          </div>
+        </div>
+        <button onclick="closeStickersModal()" class="w-9 h-9 rounded-full bg-[#F16A52] text-white font-extrabold border-2 border-[#231F20] cursor-pointer">✕</button>
+      </div>
+
+      <div id="stickers-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="mt-5 flex justify-end">
+        <button onclick="closeStickersModal()" class="bg-[#1A3FB5] text-white font-extrabold px-5 py-2 rounded-xl border-2 border-[#231F20] cursor-pointer text-sm">
+          Tutup Koleksi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CHAPTER METADATA (CHAPTER 7 TO 15)
+    // =========================================================================
+    const CHAPTERS = [
+      { id: 7, short: "Ch. 7", title: "Organization Structure", badgeName: "Architect of Structure", icon: "🏛️" },
+      { id: 8, short: "Ch. 8", title: "Change & Innovation", badgeName: "Change Champion", icon: "🚀" },
+      { id: 9, short: "Ch. 9", title: "HRM & Diversity", badgeName: "Talent Builder", icon: "🤝" },
+      { id: 10, short: "Ch. 10", title: "Individual Behavior", badgeName: "Mindset Decoder", icon: "🧠" },
+      { id: 11, short: "Ch. 11", title: "Leadership", badgeName: "Level 5 Leader", icon: "🧭" },
+      { id: 12, short: "Ch. 12", title: "Motivating Employees", badgeName: "Intrinsic Spark", icon: "🔥" },
+      { id: 13, short: "Ch. 13", title: "Communication", badgeName: "Rich Channel Pro", icon: "💬" },
+      { id: 14, short: "Ch. 14", title: "Leading Teams", badgeName: "Synergy Captain", icon: "⚡" },
+      { id: 15, short: "Ch. 15", title: "Quality & Performance", badgeName: "Control Master", icon: "🎯" }
+    ];
+
+    // =========================================================================
+    // 2. COMPREHENSIVE QUESTION BANK (72 MULTIPLE CHOICE: 8 PER CHAPTER)
+    // =========================================================================
+    const QUESTIONS_BANK = [
+      // -------------------- CHAPTER 7: DESIGNING ORGANIZATION STRUCTURE --------------------
+      {
+        id: "7-1", ch: 7, type: "Konsep Dasar", concept: "Chain of Command & Unity of Command",
+        q: "Prinsip manajemen yang menyatakan bahwa setiap karyawan hanya boleh melapor kepada satu atasan langsung agar tidak terjadi kebingungan instruksi disebut...",
+        opts: [
+          "Scalar principle",
+          "Unity of command",
+          "Span of management",
+          "Work specialization"
+        ],
+        ans: 1,
+        exp: "Unity of command menegaskan bahwa tiap karyawan memiliki satu atasan langsung sehingga akuntabilitas jelas, sedangkan scalar principle merujuk pada garis wewenang yang terhubung tanpa putus dari puncak hingga bawah."
+      },
+      {
+        id: "7-2", ch: 7, type: "Analisis Struktur", concept: "Span of Management (Wide vs. Narrow)",
+        q: "Manakah kondisi berikut yang paling memungkinkan seorang manajer menerapkan span of management (rentang kendali) yang LEBAR?",
+        opts: [
+          "Pekerjaan bawahan sangat kompleks dan selalu berubah setiap hari",
+          "Bawahan tersebar di banyak lokasi geografis tanpa sistem informasi",
+          "Pekerjaan bawahan terstandarisasi, rutin, dan karyawan sudah terlatih",
+          "Manajer harus melakukan banyak tugas non-supervisi yang menyita waktu"
+        ],
+        ans: 2,
+        exp: "Wide span of management efektif ketika pekerjaan bersifat rutin/terstandar, prosedur jelas, dan bawahan sangat kompeten sehingga minim kebutuhan supervisi ketat."
+      },
+      {
+        id: "7-3", ch: 7, type: "Studi Kasus Mini", concept: "Matrix Structure",
+        q: "Sebuah perusahaan konsultan teknologi menerapkan struktur di mana seorang analis sistem melapor sekaligus kepada Kepala Departemen IT (fungsional) dan Manajer Proyek Perbankan (divisional). Kelemahan utama struktur ini adalah...",
+        opts: [
+          "Kurangnya koordinasi antar-spesialis teknis",
+          "Tingginya potensi konflik perintah (dual authority) dan frustrasi karyawan",
+          "Tidak mampu beradaptasi dengan perubahan kebutuhan klien",
+          "Duplikasi sumber daya manusia di setiap cabang kota"
+        ],
+        ans: 1,
+        exp: "Struktur matriks (matrix structure) menggabungkan jalur fungsional dan divisional secara bersamaan, sehingga menciptakan dual chain of command yang kerap memicu konflik prioritas."
+      },
+      {
+        id: "7-4", ch: 7, type: "Konsep Dasar", concept: "Virtual Network Structure",
+        q: "Perusahaan pakaian olahraga mendesain sepatu di kantor pusatnya, lalu melakukan outsourcing untuk manufaktur di Vietnam, logistik ke perusahaan ekspedisi global, dan pemasaran digital ke agensi luar. Pendekatan ini disebut...",
+        opts: [
+          "Divisional geographic structure",
+          "Virtual network structure",
+          "Functional bureaucracy",
+          "Tall mechanistic structure"
+        ],
+        ans: 1,
+        exp: "Virtual network structure (modular structure) melakukan subkontrak atas sebagian besar fungsi utamanya ke perusahaan terpisah dan mengoordinasikannya dari kantor pusat yang ramping."
+      },
+      {
+        id: "7-5", ch: 7, type: "Konsep Dasar", concept: "Authority, Responsibility, Delegation",
+        q: "Ketika seorang manajer mendelegasikan wewenang (authority) kepada bawahannya untuk mengambil keputusan operasional, siapa yang tetap memikul pertanggungjawaban akhir (accountability) atas hasil pekerjaan tersebut?",
+        opts: [
+          "Bawahan yang menerima delegasi sepenuhnya menggantikan manajer",
+          "Departemen SDM sebagai pengawas kinerja",
+          "Manajer yang memberikan delegasi tetap memegang akuntabilitas akhir",
+          "Komite audit internal perusahaan"
+        ],
+        ans: 2,
+        exp: "Wewenang dapat didelegasikan ke bawah, namun akuntabilitas akhir (accountability) tetap berada di tangan manajer yang mendelegasikan tugas tersebut."
+      },
+      {
+        id: "7-6", ch: 7, type: "Analisis Struktur", concept: "Centralization vs. Decentralization",
+        q: "Dalam lingkungan bisnis yang mengalami krisis mendadak atau risiko kegagalan besar yang mengancam kelangsungan perusahaan, kecenderungan struktur pengambilan keputusan yang biasanya diambil adalah...",
+        opts: [
+          "Desentralisasi penuh ke tim lini depan",
+          "Sentralisasi wewenang pada manajemen puncak",
+          "Penghapusan rantai komando formal",
+          "Pembentukan struktur jaringan virtual"
+        ],
+        ans: 1,
+        exp: "Saat krisis atau risiko tinggi, organisasi cenderung melakukan sentralisasi agar keputusan cepat, seragam, dan terkendali langsung oleh pimpinan puncak."
+      },
+      {
+        id: "7-7", ch: 7, type: "Konsep Dasar", concept: "Horizontal Coordination (Task Force vs. Project Manager)",
+        q: "Perbedaan mendasar antara 'task force' dan 'full-time integrator (project manager)' dalam koordinasi horizontal adalah...",
+        opts: [
+          "Task force bersifat permanen, sedangkan project manager hanya bertugas 1 minggu",
+          "Task force adalah komite sementara lintas departemen, sedangkan full-time integrator bekerja penuh waktu di luar departemen untuk mengoordinasi proyek",
+          "Task force hanya berisi direksi puncak, sedangkan project manager berisi staf magang",
+          "Task force dilarang dalam struktur fungsional"
+        ],
+        ans: 1,
+        exp: "Task force merupakan tim sementara yang dibentuk untuk memecahkan masalah lintas departemen tertentu, sedangkan full-time integrator (seperti project/brand manager) memiliki peran koordinasi penuh waktu."
+      },
+      {
+        id: "7-8", ch: 7, type: "Konsep Dasar", concept: "Reengineering (Business Process Reengineering)",
+        q: "Desain ulang radikal atas proses bisnis untuk mencapai peningkatan dramatis dalam biaya, kualitas, layanan, dan kecepatan dengan berfokus pada alur kerja horizontal disebut...",
+        opts: [
+          "Work specialization",
+          "Reengineering",
+          "Departmentalization",
+          "Downsizing"
+        ],
+        ans: 1,
+        exp: "Reengineering merombak total proses kerja lintas fungsi agar berorientasi pada proses dan nilai pelanggan, bukan sekat departemen vertikal."
+      },
+
+      // -------------------- CHAPTER 8: MANAGING CHANGE AND INNOVATION --------------------
+      {
+        id: "8-1", ch: 8, type: "Konsep Dasar", concept: "Disruptive Innovation",
+        q: "Inovasi yang awalnya hadir dengan fitur sederhana atau menyasar segmen pasar bawah/baru, tetapi seiring waktu meningkatkan kualitasnya hingga menggusur pemain lama dan pemimpin pasar disebut...",
+        opts: [
+          "Incremental process change",
+          "Disruptive innovation",
+          "Cultural refreezing",
+          "Top-down reengineering"
+        ],
+        ans: 1,
+        exp: "Disruptive innovation (Clayton Christensen) dimulai dari ceruk pasar yang terabaikan atau harga terjangkau, lalu berkembang pesat menggantikan teknologi/perusahaan mapan."
+      },
+      {
+        id: "8-2", ch: 8, type: "Konsep Dasar", concept: "Ambidextrous Approach",
+        q: "Pendekatan 'ambidextrous' dalam mengelola inovasi berarti organisasi mampu...",
+        opts: [
+          "Menghapus seluruh aturan formal di semua divisi sekaligus",
+          "Menggabungkan struktur organik untuk melahirkan ide kreatif baru sekaligus struktur mekanistik untuk mengeksekusi dan mengomersialkan inovasi secara efisien",
+          "Hanya mengandalkan akuisisi perusahaan luar tanpa riset internal",
+          "Memisahkan manajer senior dari karyawan operasional"
+        ],
+        ans: 1,
+        exp: "Organisasi ambidextrous menyeimbangkan eksplorasi kreatif (struktur fleksibel/organik) dengan eksploitasi operasional yang efisien (struktur disiplin/mekanistik)."
+      },
+      {
+        id: "8-3", ch: 8, type: "Konsep Dasar", concept: "Roles in Change (Idea Champion vs. Sponsor)",
+        q: "Dalam proses inovasi, seseorang yang secara gigih memperjuangkan ide baru, mengatasi hambatan teknis, dan meyakinkan rekan kerja agar ide tersebut terwujud disebut...",
+        opts: [
+          "Devil's advocate",
+          "Idea champion",
+          "External auditor",
+          "Gatekeeper"
+        ],
+        ans: 1,
+        exp: "Idea champion adalah penggerak utama di balik ide inovatif; sedangkan 'sponsor' adalah manajer tingkat tinggi yang memberikan dukungan anggaran dan perlindungan politis."
+      },
+      {
+        id: "8-4", ch: 8, type: "Analisis Perubahan", concept: "Lewin's Three-Stage Change Model",
+        q: "Menurut model perubahan Kurt Lewin, tahapan ketika manajer menyadarkan karyawan akan adanya kesenjangan kinerja (performance gap) sehingga mereka siap meninggalkan kebiasaan lama disebut...",
+        opts: [
+          "Unfreezing",
+          "Changing (Intervention)",
+          "Refreezing",
+          "Force-field equilibrium"
+        ],
+        ans: 0,
+        exp: "Unfreezing bertujuan mencairkan status quo dan mengurangi resistensi awal dengan menunjukkan urgensi perlunya perubahan sebelum perilaku baru diterapkan."
+      },
+      {
+        id: "8-5", ch: 8, type: "Konsep Dasar", concept: "Force-Field Analysis",
+        q: "Menurut teori Force-Field Analysis dari Kurt Lewin, cara paling efektif untuk menggerakkan organisasi menuju kondisi perubahan yang diinginkan adalah...",
+        opts: [
+          "Hanya menambah tekanan (driving forces) sekeras mungkin sambil mengabaikan penolakan",
+          "Mengidentifikasi dan secara sistematis mengurangi hambatan/penolakan (restraining forces) selain memperkuat driving forces",
+          "Memberhentikan seluruh karyawan yang mempertanyakan kebijakan baru",
+          "Menunda perubahan hingga semua kompetitor melakukannya lebih dulu"
+        ],
+        ans: 1,
+        exp: "Menambah driving forces semata sering memicu reaksi perlawanan yang makin keras; mengurangi restraining forces (seperti rasa takut atau kurangnya pelatihan) membuat transisi jauh lebih mulus."
+      },
+      {
+        id: "8-6", ch: 8, type: "Studi Kasus Mini", concept: "Open Innovation & Crowdsourcing",
+        q: "Sebuah produsen makanan ringan membuka platform daring yang mengundang konsumen dan mahasiswa di seluruh dunia untuk mengirimkan ide rasa keripik baru beserta komposisinya. Praktik ini merupakan contoh dari...",
+        opts: [
+          "Skunkworks",
+          "Open innovation / Crowdsourcing",
+          "Survey feedback OD",
+          "Vertical integration"
+        ],
+        ans: 1,
+        exp: "Open innovation (termasuk crowdsourcing) memperluas pencarian dan komersialisasi ide melampaui batas internal perusahaan dengan melibatkan pelanggan, mitra, dan publik."
+      },
+      {
+        id: "8-7", ch: 8, type: "Konsep Dasar", concept: "Organization Development (OD)",
+        q: "Intervensi Organization Development (OD) yang mengumpulkan data melalui kuesioner kepada karyawan lalu membagikan hasilnya kembali kepada tim untuk dibahas dan ditindaklanjuti bersama disebut...",
+        opts: [
+          "Large-group intervention",
+          "Team building",
+          "Survey feedback",
+          "Coercion tactic"
+        ],
+        ans: 2,
+        exp: "Survey feedback menggunakan survei sikap/iklim organisasi sebagai dasar diskusi partisipatif guna mendiagnosis masalah dan merancang perbaikan."
+      },
+      {
+        id: "8-8", ch: 8, type: "Strategi Implementasi", concept: "Overcoming Resistance to Change",
+        q: "Kapan taktik 'coercion' (paksaan menggunakan wewenang formal) dapat dibenarkan dalam mengatasi resistensi terhadap perubahan?",
+        opts: [
+          "Ketika karyawan membutuhkan waktu lama untuk belajar keterampilan baru",
+          "Saat krisis mendesak yang menuntut kecepatan tinggi dan taktik lain telah gagal",
+          "Ketika manajer ingin membangun komitmen jangka panjang dan rasa memiliki",
+          "Pada tahap awal curah pendapat produk kreatif"
+        ],
+        ans: 1,
+        exp: "Coercion berisiko menimbulkan kemarahan dan menurunkan moral, sehingga hanya digunakan dalam situasi darurat/krisis yang membutuhkan tindakan segera."
+      },
+
+      // -------------------- CHAPTER 9: MANAGING HUMAN RESOURCES AND DIVERSITY --------------------
+      {
+        id: "9-1", ch: 9, type: "Konsep Dasar", concept: "Strategic Human Resource Management",
+        q: "Tiga tujuan utama dari Strategic Human Resource Management (HRM) dalam mendukung strategi organisasi adalah...",
+        opts: [
+          "Memotong gaji pokok, mengurangi pelatihan, dan memperketat absensi",
+          "Menemukan orang yang tepat (finding), mengelola talenta agar potensi maksimal (managing), dan mempertahankan tenaga kerja unggul (maintaining)",
+          "Menggantikan seluruh manajer lini dengan sistem rekrutmen otomatis",
+          "Membuat aturan seragam tanpa memperhatikan keragaman karyawan"
+        ],
+        ans: 1,
+        exp: "Strategic HRM berfokus pada tiga pilar: menarik talenta yang tepat, mengembangkan potensi karyawan, serta mempertahankan tenaga kerja berkinerja tinggi dalam jangka panjang."
+      },
+      {
+        id: "9-2", ch: 9, type: "Konsep Dasar", concept: "Job Description vs. Job Specification",
+        q: "Perbedaan utama antara 'job description' dan 'job specification' hasil dari proses job analysis adalah...",
+        opts: [
+          "Job description berisi standar gaji, sedangkan job specification berisi jadwal cuti",
+          "Job description merinci tugas, tanggung jawab, dan kondisi kerja; sedangkan job specification merinci pengetahuan, keterampilan, pendidikan, dan kualifikasi yang dibutuhkan pelamar",
+          "Job description dibuat setelah wawancara, sedangkan job specification dibuat setelah pensiun",
+          "Keduanya merupakan istilah yang sama persis"
+        ],
+        ans: 1,
+        exp: "Job description menjelaskan 'apa pekerjaannya', sedangkan job specification menjelaskan 'kualifikasi manusia seperti apa yang diperlukan untuk menjalankannya'."
+      },
+      {
+        id: "9-3", ch: 9, type: "Studi Kasus Mini", concept: "Realistic Job Preview (RJP)",
+        q: "Saat mewawancarai calon staf layanan darurat, manajer SDM menjelaskan secara jujur baik sisi menarik pekerjaan maupun tekanan jam kerja lembur serta situasi stres yang sering dihadapi. Pendekatan ini disebut...",
+        opts: [
+          "Halo effect interviewing",
+          "Realistic Job Preview (RJP)",
+          "Affirmative action quota",
+          "360-degree feedback"
+        ],
+        ans: 1,
+        exp: "Realistic Job Preview (RJP) memberikan gambaran positif maupun negatif pekerjaan secara jujur sehingga menurunkan ekspektasi keliru dan menekan angka turnover dini."
+      },
+      {
+        id: "9-4", ch: 9, type: "Konsep Dasar", concept: "Selection Validity & Reliability",
+        q: "Jika sebuah tes seleksi memberikan skor yang konsisten ketika diikuti kandidat yang sama berulang kali, namun skor tes tersebut sama sekali tidak mampu memprediksi kinerja kerja sebenarnya, maka tes tersebut memiliki...",
+        opts: [
+          "Validitas tinggi tetapi reliabilitas rendah",
+          "Reliabilitas tinggi tetapi validitas rendah",
+          "Validitas dan reliabilitas yang sama-sama tinggi",
+          "Stereotyping bias positif"
+        ],
+        ans: 1,
+        exp: "Reliability adalah konsistensi pengukuran dari waktu ke waktu; Validity adalah sejauh mana tes benar-benar mengukur apa yang seharusnya diukur (kinerja kerja)."
+      },
+      {
+        id: "9-5", ch: 9, type: "Evaluasi Kinerja", concept: "Performance Appraisal Errors (Halo Effect)",
+        q: "Seorang supervisor memberi nilai sangat tinggi pada semua aspek penilaian kinerja karyawan (kerja sama, ketepatan waktu, inisiatif) hanya karena karyawan tersebut sangat pandai melakukan presentasi klien. Bias penilaian ini disebut...",
+        opts: [
+          "Central tendency error",
+          "Halo effect",
+          "Recency bias",
+          "Forced ranking"
+        ],
+        ans: 1,
+        exp: "Halo effect terjadi ketika satu sifat atau prestasi menonjol memengaruhi penilai untuk memberi skor tinggi (atau rendah) secara menyeluruh pada dimensi kinerja lainnya."
+      },
+      {
+        id: "9-6", ch: 9, type: "Konsep Dasar", concept: "360-Degree Feedback",
+        q: "Sistem penilaian kinerja yang mengumpulkan umpan balik dari atasan, rekan sejawat, bawahan, bahkan pelanggan untuk memberikan gambaran menyeluruh tentang perilaku karyawan disebut...",
+        opts: [
+          "Behaviorally Anchored Rating Scale (BARS)",
+          "360-degree feedback",
+          "Job evaluation",
+          "Exit interview"
+        ],
+        ans: 1,
+        exp: "360-degree feedback melibatkan berbagai sumber evaluasi di sekeliling karyawan agar penilaian lebih objektif dan kaya perspektif pengembangan."
+      },
+      {
+        id: "9-7", ch: 9, type: "Konsep Dasar", concept: "Employer Brand & Gig Workers",
+        q: "Citra perusahaan sebagai tempat kerja yang menarik di mata calon talenta maupun karyawan saat ini dikenal dengan istilah...",
+        opts: [
+          "Glass ceiling",
+          "Employer brand",
+          "Affirmative action",
+          "Pay-for-performance"
+        ],
+        ans: 1,
+        exp: "Employer brand mencerminkan reputasi dan proposisi nilai organisasi sebagai pemberi kerja guna menarik dan mempertahankan talenta terbaik."
+      },
+      {
+        id: "9-8", ch: 9, type: "Keragaman & Inklusi", concept: "Glass Ceiling & Inclusion",
+        q: "Hambatan tak kasatmata yang memisahkan perempuan dan kelompok minoritas dari posisi kepemimpinan puncak dalam organisasi disebut...",
+        opts: [
+          "Ethnocentrism",
+          "Glass ceiling",
+          "Monoculture",
+          "Opt-out trend"
+        ],
+        ans: 1,
+        exp: "Glass ceiling merujuk pada penghalang tidak terlihat yang menghambat kemajuan karier perempuan dan kelompok minoritas menuju jajaran eksekutif atas."
+      },
+
+      // -------------------- CHAPTER 10: UNDERSTANDING INDIVIDUAL BEHAVIOR --------------------
+      {
+        id: "10-1", ch: 10, type: "Konsep Dasar", concept: "Attitudes & Cognitive Dissonance",
+        q: "Ketika seorang karyawan meyakini bahwa kejujuran dalam pelaporan keuangan adalah hal mutlak, tetapi ia terpaksa memanipulasi angka demi memenuhi target manajer, ia mengalami ketegangan psikologis yang disebut...",
+        opts: [
+          "Fundamental attribution error",
+          "Cognitive dissonance",
+          "Perceptual defense",
+          "Self-serving bias"
+        ],
+        ans: 1,
+        exp: "Cognitive dissonance (Leon Festinger) terjadi ketika terdapat ketidakselarasan antara dua sikap atau antara sikap dengan perilaku seseorang, yang mendorongnya mencari cara mengurangi ketidaknyamanan tersebut."
+      },
+      {
+        id: "10-2", ch: 10, type: "Konsep Dasar", concept: "Organizational Commitment vs. Engagement",
+        q: "Karyawan yang memiliki antusiasme emosional mendalam terhadap pekerjaannya, peduli pada kemajuan tim, dan bersedia memberikan upaya ekstra bagi keberhasilan organisasi menunjukkan tingkat tinggi pada...",
+        opts: [
+          "Employee engagement",
+          "External locus of control",
+          "Stereotyping",
+          "Authoritarianism"
+        ],
+        ans: 0,
+        exp: "Employee engagement menggambarkan keterlibatan emosional, kepuasan, dan antusiasme karyawan terhadap pekerjaan yang mendorong kinerja melampaui standar minimum."
+      },
+      {
+        id: "10-3", ch: 10, type: "Analisis Persepsi", concept: "Fundamental Attribution Error vs. Self-Serving Bias",
+        q: "Saat seorang rekan kerja terlambat mengumpulkan laporan, Raka langsung menyimpulkan bahwa rekannya itu malas dan tidak disiplin. Namun saat Raka sendiri terlambat, ia menyalahkan kemacetan dan gangguan server. Perilaku Raka mencerminkan...",
+        opts: [
+          "Machiavellianism dan Emotional Intelligence",
+          "Fundamental attribution error (pada orang lain) dan Self-serving bias (pada diri sendiri)",
+          "Perceptual selectivity dan Halo effect",
+          "Internal locus of control"
+        ],
+        ans: 1,
+        exp: "Fundamental attribution error membuat kita meremehkan faktor eksternal dan menyalahkan faktor internal orang lain, sementara self-serving bias membuat kita mengaitkan kegagalan diri sendiri pada faktor eksternal."
+      },
+      {
+        id: "10-4", ch: 10, type: "Kepribadian", concept: "Big Five Personality Factors",
+        q: "Dimensi kepribadian dalam model Big Five yang paling konsisten berkorelasi positif dengan prestasi kerja tinggi di hampir semua jenis pekerjaan karena mencerminkan sikap bertanggung jawab, tekun, dan terorganisasi adalah...",
+        opts: [
+          "Extroversion",
+          "Agreeableness",
+          "Conscientiousness",
+          "Openness to experience"
+        ],
+        ans: 2,
+        exp: "Conscientiousness (kesadaran/ketekunan) menunjukkan seberapa fokus, disiplin, dapat diandalkan, dan berorientasi pencapaian seseorang."
+      },
+      {
+        id: "10-5", ch: 10, type: "Konsep Dasar", concept: "Grit (Angela Duckworth)",
+        q: "Menurut penelitian Angela Duckworth yang dibahas dalam Chapter 10, faktor kepribadian 'grit' didefinisikan sebagai...",
+        opts: [
+          "Kecerdasan intelektual (IQ) bawaan yang sangat tinggi",
+          "Kombinasi antara gairah (passion) dan ketekunan (perseverance) jangka panjang untuk mencapai tujuan meski menghadapi rintangan",
+          "Kemampuan memanipulasi orang lain demi kekuasaan pribadi",
+          "Kecenderungan menghindari risiko dan konflik dalam tim"
+        ],
+        ans: 1,
+        exp: "Grit adalah semangat dan ketahanan jangka panjang yang sering kali lebih menentukan keberhasilan dibandingkan bakat alami atau IQ semata."
+      },
+      {
+        id: "10-6", ch: 10, type: "Konsep Dasar", concept: "Locus of Control",
+        q: "Karyawan yang percaya bahwa kesuksesan maupun kegagalan kariernya sangat ditentukan oleh upaya, keputusan, dan kompetensinya sendiri—bukan sekadar nasib atau keberuntungan—memiliki...",
+        opts: [
+          "External locus of control",
+          "Internal locus of control",
+          "High Machiavellianism",
+          "Sensing-Judging preference"
+        ],
+        ans: 1,
+        exp: "Individu dengan internal locus of control yakin bahwa mereka memegang kendali atas nasib mereka sendiri sehingga lebih proaktif memecahkan masalah."
+      },
+      {
+        id: "10-7", ch: 10, type: "Konsep Dasar", concept: "Emotional Intelligence (EQ)",
+        q: "Empat komponen utama dalam Emotional Intelligence (EQ) meliputi self-awareness, self-management, social awareness (empathy), dan...",
+        opts: [
+          "Relationship management",
+          "Cognitive intelligence",
+          "Authoritarian control",
+          "Perceptual distortion"
+        ],
+        ans: 0,
+        exp: "Relationship management adalah kemampuan terhubung dengan orang lain, menginspirasi, mengelola konflik, dan membangun hubungan kerja yang positif."
+      },
+      {
+        id: "10-8", ch: 10, type: "Manajemen Stres", concept: "Challenge Stressors vs. Hindrance Stressors",
+        q: "Tenggat waktu proyek penting yang menantang untuk mengembangkan keahlian baru termasuk 'challenge stressor', sedangkan konflik politik kantor dan ketidakjelasan peran yang menghambat kemajuan kerja termasuk...",
+        opts: [
+          "Eustress",
+          "Hindrance stressors",
+          "Type B behavior",
+          "Emotional contagion"
+        ],
+        ans: 1,
+        exp: "Hindrance stressors (stresor penghambat) menguras energi emosional tanpa memberi peluang pertumbuhan, sehingga berdampak negatif pada kinerja dan kepuasan kerja."
+      },
+
+      // -------------------- CHAPTER 11: LEADERSHIP --------------------
+      {
+        id: "11-1", ch: 11, type: "Konsep Dasar", concept: "Level 5 Leadership (Jim Collins)",
+        q: "Ciri khas paling menonjol dari seorang 'Level 5 Leader' menurut riset Jim Collins adalah kombinasi paradoksal antara...",
+        opts: [
+          "Karisma panggung yang flamboyan dan ambisi kekuasaan pribadi",
+          "Kerendahan hati pribadi (personal humility) dan tekad profesional yang tak tergoyahkan (fierce resolve) demi kesuksesan organisasi",
+          "Otoritas koersif dan pengawasan mikro setiap jam",
+          "Fokus eksklusif pada keuntungan jangka pendek pemegang saham"
+        ],
+        ans: 1,
+        exp: "Level 5 Leaders bersifat rendah hati, memberikan kredit keberhasilan kepada tim, namun sangat gigih dan tegas melakukan apa pun yang diperlukan agar perusahaan berkinerja luar biasa."
+      },
+      {
+        id: "11-2", ch: 11, type: "Gaya Kepemimpinan", concept: "Servant Leadership",
+        q: "Seorang pemimpin yang menempatkan pemenuhan kebutuhan, pertumbuhan, dan kesejahteraan bawahan serta pelayanan kepada masyarakat di atas kepentingan pribadinya sendiri menerapkan...",
+        opts: [
+          "Transactional leadership",
+          "Servant leadership",
+          "Autocratic leadership",
+          "Coercive power"
+        ],
+        ans: 1,
+        exp: "Servant leader (Robert Greenleaf) memimpin dengan melayani orang lain terlebih dahulu dan memberdayakan bawahan agar bertumbuh optimal."
+      },
+      {
+        id: "11-3", ch: 11, type: "Konsep Dasar", concept: "Authentic Leadership",
+        q: "Komponen kunci dari 'Authentic Leadership' mencakup mengenal diri sendiri (pursue purpose with passion), mempraktikkan nilai-nilai yang kokoh, memimpin dengan hati dan kepala, serta...",
+        opts: [
+          "Menyembunyikan kelemahan diri agar terlihat sempurna",
+          "Menunjukkan disiplin diri dan membangun hubungan yang tulus/terhubung dengan orang lain",
+          "Mengubah prinsip moral mengikuti tekanan situasi",
+          "Mengandalkan imbalan finansial semata"
+        ],
+        ans: 1,
+        exp: "Authentic leaders bersikap konsisten antara ucapan dan nilai batin, transparan, berdisiplin diri, dan membangun kepercayaan autentik."
+      },
+      {
+        id: "11-4", ch: 11, type: "Teori Kontingensi", concept: "Hersey & Blanchard's Situational Model",
+        q: "Menurut model kepemimpinan situasional Hersey & Blanchard, ketika bawahan memiliki kesiapan (readiness) SANGAT TINGGI—yakni sangat kompeten, percaya diri, dan termotivasi—gaya kepemimpinan yang paling tepat digunakan adalah...",
+        opts: [
+          "Telling (S1)",
+          "Selling (S2)",
+          "Participating (S3)",
+          "Delegating (S4)"
+        ],
+        ans: 3,
+        exp: "Pada tingkat kesiapan tinggi (R4), bawahan mampu dan mau memikul tanggung jawab, sehingga gaya Delegating (rendah arahan tugas, rendah dukungan hubungan) paling efektif."
+      },
+      {
+        id: "11-5", ch: 11, type: "Teori Kontingensi", concept: "Path-Goal Theory (Robert House)",
+        q: "Dalam Path-Goal Theory, ketika tugas bersifat ambigu dan tidak terstruktur sementara bawahan belum berpengalaman, gaya pemimpin yang paling membantu memperjelas jalan menuju tujuan adalah...",
+        opts: [
+          "Directive leadership",
+          "Supportive leadership",
+          "Achievement-oriented leadership",
+          "Laissez-faire leadership"
+        ],
+        ans: 0,
+        exp: "Directive leadership memberikan instruksi jelas, jadwal, dan standar kerja ketika tugas membingungkan atau bawahan belum terampil."
+      },
+      {
+        id: "11-6", ch: 11, type: "Kepemimpinan Modern", concept: "Transformational vs. Transactional Leadership",
+        q: "Perbedaan mendasar antara pemimpin transformasional dan transaksional adalah...",
+        opts: [
+          "Pemimpin transaksional mengabaikan aturan, sedangkan transformasional sangat birokratis",
+          "Pemimpin transaksional memotivasi melalui pertukaran imbalan dan perbaikan kinerja rutin, sedangkan pemimpin transformasional menginspirasi visi, menantang status quo, dan mentransformasi nilai pengikut",
+          "Pemimpin transformasional hanya cocok untuk pekerjaan pabrik berulang",
+          "Pemimpin transaksional tidak pernah memberikan insentif uang"
+        ],
+        ans: 1,
+        exp: "Transactional leadership menjaga stabilitas melalui pertukaran jelas (imbalan atas target), sedangkan transformational leadership menciptakan perubahan besar dengan menggugah idealisme dan inovasi pengikut."
+      },
+      {
+        id: "11-7", ch: 11, type: "Followership", concept: "Kelley's Followership Styles (Effective Follower)",
+        q: "Menurut tipologi pengikut (followership) Robert Kelley, seorang 'effective follower' adalah bawahan yang...",
+        opts: [
+          "Pasif dan tidak berpikir kritis (sheep)",
+          "Sangat aktif tetapi selalu menurut tanpa pernah mengkritisi keputusan atasan (conformist)",
+          "Berpikir kritis secara mandiri sekaligus terlibat aktif dan konstruktif dalam pekerjaan",
+          "Berpikir kritis tetapi bersikap sinis dan tidak mau terlibat (alienated)"
+        ],
+        ans: 2,
+        exp: "Effective follower memadukan kemandirian berpikir kritis (berani memberi masukan jujur) dengan partisipasi aktif dan penuh inisiatif."
+      },
+      {
+        id: "11-8", ch: 11, type: "Sumber Kekuasaan", concept: "Hard Power vs. Soft Power (Expert & Referent)",
+        q: "Kekuasaan yang muncul karena pemimpin memiliki keahlian khusus yang sangat dibutuhkan organisasi dan kekuasaan yang lahir karena pemimpin dikagumi serta dihormati pribadinya berturut-turut disebut...",
+        opts: [
+          "Legitimate power dan Coercive power",
+          "Expert power dan Referent power",
+          "Reward power dan Legitimate power",
+          "Position power dan Positional authority"
+        ],
+        ans: 1,
+        exp: "Expert power (dari keahlian/pengetahuan) dan Referent power (dari keteladanan/karakter) merupakan sumber soft power pribadi yang mendorong komitmen tinggi."
+      },
+
+      // -------------------- CHAPTER 12: MOTIVATING EMPLOYEES --------------------
+      {
+        id: "12-1", ch: 12, type: "Teori Motivasi", concept: "Herzberg's Two-Factor Theory",
+        q: "Menurut teori dua faktor Frederick Herzberg, perbaikan kondisi kerja fisik, kebijakan perusahaan, dan gaji pokok termasuk 'hygiene factors', yang artinya...",
+        opts: [
+          "Otomatis menghasilkan kepuasan kerja tinggi dan motivasi intrinsik jangka panjang",
+          "Menghilangkan ketidakpuasan kerja, tetapi belum cukup untuk menciptakan kepuasan kerja dan motivasi tinggi tanpa motivator",
+          "Tidak ada hubungannya sama sekali dengan lingkungan kerja",
+          "Merupakan kebutuhan aktualisasi diri tertinggi"
+        ],
+        ans: 1,
+        exp: "Hygiene factors mencegah ketidakpuasan jika memadai, sedangkan motivators (pencapaian, pengakuan, tanggung jawab, pekerjaan menantang) yang benar-benar mendorong motivasi dan kepuasan."
+      },
+      {
+        id: "12-2", ch: 12, type: "Teori Motivasi", concept: "Alderfer's ERG Theory (Frustration-Regression)",
+        q: "Prinsip 'frustration-regression' dalam ERG Theory (Existence, Relatedness, Growth) menyatakan bahwa...",
+        opts: [
+          "Seseorang wajib memenuhi kebutuhan eksistensi 100% sebelum boleh memikirkan hubungan sosial",
+          "Jika seseorang gagal memenuhi kebutuhan tingkat lebih tinggi (misalnya Growth), ia dapat mengalami frustrasi dan kembali mengejar kebutuhan tingkat lebih rendah (misalnya Relatedness atau Existence)",
+          "Kebutuhan manusia hanya dipengaruhi oleh hukuman finansial",
+          "Semua kebutuhan bergerak satu arah secara kaku dari bawah ke atas"
+        ],
+        ans: 1,
+        exp: "Berbeda dengan hierarki Maslow yang kaku ke atas, ERG Theory lebih fleksibel dan menjelaskan fenomena mundur (regression) ke kebutuhan lebih rendah saat kebutuhan tinggi terhambat."
+      },
+      {
+        id: "12-3", ch: 12, type: "Teori Proses", concept: "Equity Theory (J. Stacy Adams)",
+        q: "Seorang analis pemasaran mengetahui bahwa rekan sekantor dengan beban kerja dan pengalaman setara menerima gaji 25% lebih tinggi. Menurut Equity Theory, kondisi ketidakadilan ini kemungkinan besar mendorongnya untuk...",
+        opts: [
+          "Meningkatkan jam lembur secara sukarela tanpa kompensasi",
+          "Mengurangi input kerja (usaha), meminta kenaikan gaji, atau membandingkan diri dengan orang lain untuk memulihkan rasa keadilan",
+          "Mengabaikan perbandingan rasio input-outcome sepenuhnya",
+          "Menurunkan harapan valensi imbalan"
+        ],
+        ans: 1,
+        exp: "Ketika rasio outcome/input dipersepsikan lebih rendah dibanding pembanding (under-reward inequity), karyawan terdorong menyeimbangkan kembali melalui penurunan usaha, negosiasi imbalan, atau keluar."
+      },
+      {
+        id: "12-4", ch: 12, type: "Teori Proses", concept: "Expectancy Theory (Vroom: E→P, P→O, Valence)",
+        q: "Dalam Expectancy Theory (Victor Vroom), jika seorang karyawan yakin bahwa kerja kerasnya pasti menghasilkan target penjualan (E→P tinggi), namun ia tidak percaya bahwa perusahaan akan menepati janji bonusnya (P→O rendah), maka...",
+        opts: [
+          "Motivasinya tetap maksimal karena valensi bonus tinggi",
+          "Motivasi keseluruhannya akan jatuh karena salah satu mata rantai (instrumentality / P→O) lemah",
+          "Ia mengalami ekstinsi perilaku positif",
+          "Kebutuhan eksistensinya sudah terpenuhi"
+        ],
+        ans: 1,
+        exp: "Expectancy Theory bersifat multiplikatif: Motivasi = (E→P) × (P→O) × Valence. Jika salah satu komponen mendekati nol, motivasi keseluruhan anjlok."
+      },
+      {
+        id: "12-5", ch: 12, type: "Teori Penguatan", concept: "Avoidance Learning vs. Extinction",
+        q: "Manajer berhenti memberikan pujian atau perhatian setiap kali seorang karyawan melontarkan lelucon yang mengganggu rapat hingga perilaku itu perlahan hilang. Teknik modifikasi perilaku ini disebut...",
+        opts: [
+          "Positive reinforcement",
+          "Avoidance learning (Negative reinforcement)",
+          "Extinction",
+          "Punishment"
+        ],
+        ans: 2,
+        exp: "Extinction menahan imbalan positif (seperti perhatian atau tawa) yang sebelumnya memperkuat perilaku tidak diinginkan agar perilaku tersebut mereda dan hilang."
+      },
+      {
+        id: "12-6", ch: 12, type: "Desain Pekerjaan", concept: "Job Characteristics Model (Hackman & Oldham)",
+        q: "Dalam Job Characteristics Model, dimensi pekerjaan yang memberikan kebebasan, kemandirian, dan keleluasaan substansial kepada karyawan dalam menjadwalkan serta menentukan prosedur kerjanya disebut...",
+        opts: [
+          "Skill variety",
+          "Task identity",
+          "Autonomy",
+          "Task significance"
+        ],
+        ans: 2,
+        exp: "Autonomy menumbuhkan rasa tanggung jawab pribadi (experienced responsibility) atas hasil pekerjaan yang memperkuat motivasi intrinsik."
+      },
+      {
+        id: "12-7", ch: 12, type: "Konsep Dasar", concept: "Intrinsic vs. Extrinsic Rewards",
+        q: "Kepuasan batin yang dirasakan seorang desainer grafis saat berhasil memecahkan masalah tata letak yang rumit dan melihat karyanya bermanfaat bagi pengguna merupakan contoh dari...",
+        opts: [
+          "Extrinsic reward",
+          "Intrinsic reward",
+          "Hygiene factor",
+          "Gainsharing bonus"
+        ],
+        ans: 1,
+        exp: "Intrinsic rewards adalah kepuasan internal yang diterima seseorang secara langsung saat melakukan pekerjaan bermakna atau menguasai keahlian baru."
+      },
+      {
+        id: "12-8", ch: 12, type: "Pemberdayaan", concept: "Four Elements of Empowerment",
+        q: "Agar karyawan benar-benar terberdayakan (empowered) secara psikologis dan operasional, organisasi perlu menyediakan empat elemen kunci: informasi kinerja perusahaan, pengetahuan/keterampilan, kekuasaan mengambil keputusan, dan...",
+        opts: [
+          "Pengawasan kamera real-time di setiap meja",
+          "Imbalan yang dikaitkan dengan kinerja perusahaan (rewards based on company performance)",
+          "Penghapusan seluruh target kinerja",
+          "Rotasi jabatan setiap dua minggu"
+        ],
+        ans: 1,
+        exp: "Empat elemen empowerment mencakup Information, Knowledge, Power, dan Rewards yang selaras dengan kontribusi mereka terhadap hasil organisasi."
+      },
+
+      // -------------------- CHAPTER 13: MANAGING COMMUNICATION --------------------
+      {
+        id: "13-1", ch: 13, type: "Konsep Dasar", concept: "Communication Process Model (Encoding & Decoding)",
+        q: "Dalam proses komunikasi antarmanusia, tahapan ketika penerima menafsirkan simbol-simbol pesan yang dikirimkan untuk memahami maknanya disebut...",
+        opts: [
+          "Encoding",
+          "Decoding",
+          "Channel selection",
+          "Noise filtering"
+        ],
+        ans: 1,
+        exp: "Sender melakukan encoding (mengubah gagasan menjadi simbol/kata), sedangkan Receiver melakukan decoding (menerjemahkan simbol kembali menjadi makna)."
+      },
+      {
+        id: "13-2", ch: 13, type: "Analisis Media", concept: "Channel Richness Hierarchy",
+        q: "Menurut hierarki Channel Richness, media komunikasi mana yang memiliki kekayaan informasi PALING TINGGI sehingga paling tepat digunakan untuk menyampaikan pesan sensitif, ambigu, atau berita PHK?",
+        opts: [
+          "Buletin internal cetak dan memo standar",
+          "Email massal perusahaan",
+          "Tatap muka langsung (face-to-face) atau panggilan video interaktif",
+          "Laporan statistik otomatis bulanan"
+        ],
+        ans: 2,
+        exp: "Tatap muka memiliki channel richness tertinggi karena mampu menangani banyak isyarat sekaligus (nada suara, ekspresi wajah), memberikan umpan balik instan, dan memiliki sentuhan personal."
+      },
+      {
+        id: "13-3", ch: 13, type: "Jaringan Komunikasi", concept: "Centralized vs. Decentralized Network",
+        q: "Untuk menyelesaikan masalah proyek yang kompleks, kreatif, dan tidak rutin di dalam sebuah tim, jaringan komunikasi yang menghasilkan kinerja dan kepuasan anggota lebih tinggi adalah...",
+        opts: [
+          "Centralized network (semua informasi terpusat pada satu pemimpin)",
+          "Decentralized network (semua anggota bebas berkomunikasi langsung satu sama lain)",
+          "One-way downward memo",
+          "Grapevine tertutup"
+        ],
+        ans: 1,
+        exp: "Decentralized network memungkinkan pertukaran ide cepat antarsesama anggota tim tanpa hambatan birokrasi satu pintu, sehingga unggul untuk tugas kompleks."
+      },
+      {
+        id: "13-4", ch: 13, type: "Keterampilan Komunikasi", concept: "Candor & 'I' Statements",
+        q: "Dalam membangun iklim komunikasi terbuka menggunakan 'candor' (keterusterangan yang konstruktif), manajer dianjurkan memakai 'I' statements daripada 'You' statements karena...",
+        opts: [
+          "'I' statements menyalahkan karakter pribadi bawahan secara langsung",
+          "'I' statements mengungkapkan perasaan dan dampak situasi secara jujur tanpa memicu sikap defensif penerima",
+          "'I' statements menghindari pembahasan masalah kinerja",
+          "'You' statements terlalu sopan untuk lingkungan bisnis"
+        ],
+        ans: 1,
+        exp: "Contoh 'I' statement: 'Saya khawatir jadwal rilis kita tertunda ketika laporan uji belum masuk hari ini'—fokus pada dampak nyata dan mengurangi defensif dibanding menuduh 'Kamu selalu terlambat'."
+      },
+      {
+        id: "13-5", ch: 13, type: "Mendengarkan Aktif", concept: "Active Listening",
+        q: "Manakah ciri utama dari seorang 'active listener' dibandingkan pendengar pasif?",
+        opts: [
+          "Langsung menyela pembicara untuk memberikan solusi cepat sebelum pembicara selesai",
+          "Fokus penuh pada pembicara, mengajukan pertanyaan terbuka, memparafrasekan pesan untuk konfirmasi, dan menangkap perasaan di balik kata-kata",
+          "Mengecek notifikasi ponsel sambil mengangguk sesekali",
+          "Hanya mendengarkan fakta angka dan mengabaikan bahasa tubuh"
+        ],
+        ans: 1,
+        exp: "Active listening menuntut perhatian penuh, empati, kesabaran menahan penilaian dini, serta umpan balik klarifikasi untuk memastikan pemahaman akurat."
+      },
+      {
+        id: "13-6", ch: 13, type: "Komunikasi Nonverbal", concept: "Nonverbal Communication Congruence",
+        q: "Ketika ucapan verbal seorang manajer mengatakan 'Saya sangat terbuka menerima kritik kalian', tetapi ia menyilangkan tangan, mengerutkan dahi, dan menghindari kontak mata, pesan mana yang cenderung lebih dipercaya bawahan?",
+        opts: [
+          "Pesan verbal tertulis",
+          "Pesan nonverbal (bahasa tubuh dan ekspresi)",
+          "Memo kebijakan HR tahun lalu",
+          "Tidak keduanya"
+        ],
+        ans: 1,
+        exp: "Lebih dari separuh makna dalam interaksi tatap muka dibawa oleh isyarat nonverbal; ketika verbal dan nonverbal bertentangan, penerima cenderung memercayai isyarat nonverbal."
+      },
+      {
+        id: "13-7", ch: 13, type: "Saluran Formal", concept: "Downward, Upward, and Horizontal Communication",
+        q: "Laporan kendala teknis di lapangan, keluhan pelanggan dari staf front-office, serta saran perbaikan proses kerja yang dikirimkan karyawan kepada manajer merupakan aliran komunikasi...",
+        opts: [
+          "Downward communication",
+          "Upward communication",
+          "Horizontal communication",
+          "External PR communication"
+        ],
+        ans: 1,
+        exp: "Upward communication mengalir dari tingkat hierarki bawah ke atas untuk memberi manajer gambaran realistis mengenai kinerja, masalah, dan gagasan perbaikan."
+      },
+      {
+        id: "13-8", ch: 13, type: "Komunikasi Informal", concept: "Managing the Grapevine",
+        q: "Jaringan komunikasi informal antar-karyawan yang menyebarkan kabar angin di tempat kerja disebut 'grapevine'. Cara terbaik bagi manajer menyikapi grapevine adalah...",
+        opts: [
+          "Melarang karyawan mengobrol di luar jam rapat",
+          "Memanfaatkannya sebagai barometer suasana hati karyawan dan segera membagikan informasi formal yang jujur serta transparan untuk mencegah rumor menyesatkan",
+          "Menyebarkan rumor palsu untuk menguji kesetiaan staf",
+          "Menghapus seluruh saluran komunikasi horizontal"
+        ],
+        ans: 1,
+        exp: "Grapevine tidak bisa dihapuskan dan sering aktif saat organisasi mengalami ketidakpastian; komunikasi terbuka dan cepat dari pimpinan adalah penawar rumor yang paling efektif."
+      },
+
+      // -------------------- CHAPTER 14: LEADING TEAMS --------------------
+      {
+        id: "14-1", ch: 14, type: "Jenis Tim", concept: "Cross-Functional vs. Self-Managed Teams",
+        q: "Tim yang terdiri dari karyawan dari berbagai departemen berbeda (misalnya R&D, Pemasaran, Keuangan, dan Produksi) pada tingkat hierarki yang relatif setara untuk menyelesaikan proyek pengembangan produk baru disebut...",
+        opts: [
+          "Functional team",
+          "Cross-functional team",
+          "Command group",
+          "Quality circle tunggal"
+        ],
+        ans: 1,
+        exp: "Cross-functional team menyatukan keahlian lintas fungsi untuk mempercepat inovasi, memecahkan masalah kompleks, dan meruntuhkan silo antar-departemen."
+      },
+      {
+        id: "14-2", ch: 14, type: "Dilema Tim", concept: "Free Rider / Social Loafing",
+        q: "Fenomena ketika seorang anggota tim mengurangi usahanya karena merasa kontribusi individunya tidak terlihat dan ia tetap mendapatkan nilai atau bonus yang sama dari hasil kerja kelompok disebut...",
+        opts: [
+          "Groupthink",
+          "Free rider (Social loafing)",
+          "Psychological safety",
+          "Integrative negotiation"
+        ],
+        ans: 1,
+        exp: "Free rider (social loafing) terjadi akibat kaburnya akuntabilitas individu dalam kelompok, yang dapat diatasi dengan ukuran tim ideal dan evaluasi kontribusi individu."
+      },
+      {
+        id: "14-3", ch: 14, type: "Disfungsi Tim", concept: "Lencioni's Five Dysfunctions of a Team",
+        q: "Menurut model Patrick Lencioni tentang 'Five Dysfunctions of a Team', fondasi paling dasar yang jika hilang akan memicu ketakutan berkonflik, kurangnya komitmen, penghindaran akuntabilitas, dan pengabaian hasil adalah...",
+        opts: [
+          "Absence of trust (ketiadaan rasa percaya dan kerentanan yang aman)",
+          "Terlalu banyak keberagaman keahlian",
+          "Ukuran tim yang berjumlah 5 orang",
+          "Adanya task conflict"
+        ],
+        ans: 0,
+        exp: "Absence of trust adalah fondasi piramida disfungsi Lencioni; tanpa rasa percaya, anggota takut terlihat rentan atau mengakui kesalahan."
+      },
+      {
+        id: "14-4", ch: 14, type: "Peran dalam Tim", concept: "Task Specialist vs. Socioemotional Role",
+        q: "Anggota tim yang selalu mendorong rekan-rekannya untuk berpartisipasi, meredakan ketegangan saat perdebatan memanas, dan menjaga harmoni interpersonal sedang menjalankan peran...",
+        opts: [
+          "Task specialist role",
+          "Socioemotional role",
+          "Nonparticipator role",
+          "Distributive negotiator"
+        ],
+        ans: 1,
+        exp: "Tim yang efektif membutuhkan keseimbangan antara task specialist role (fokus pada penyelesaian tugas/ide) dan socioemotional role (mendukung kebutuhan emosional dan kohesi anggota)."
+      },
+      {
+        id: "14-5", ch: 14, type: "Tahapan Tim", concept: "Tuckman's Five Stages of Team Development",
+        q: "Tahapan perkembangan tim ketika perbedaan kepribadian mencuat, anggota saling memperebutkan peran, dan muncul ketidaksepakatan mengenai prioritas maupun cara kerja kelompok disebut...",
+        opts: [
+          "Forming",
+          "Storming",
+          "Norming",
+          "Performing"
+        ],
+        ans: 1,
+        exp: "Tahap Storming ditandai oleh konflik dan polarisasi sebelum tim berhasil menyepakati norma bersama pada tahap Norming."
+      },
+      {
+        id: "14-6", ch: 14, type: "Norma Tim", concept: "Psychological Safety (Google Project Aristotle)",
+        q: "Temuan riset Google (Project Aristotle) menunjukkan bahwa faktor terpenting pembentuk tim berkinerja tinggi adalah 'psychological safety', yang berarti...",
+        opts: [
+          "Tidak pernah ada perbedaan pendapat atau kritik di dalam rapat",
+          "Keyakinan bersama bahwa anggota tim aman mengambil risiko interpersonal, bertanya, atau mengakui kesalahan tanpa takut dipermalukan atau dihukum",
+          "Jaminan pekerjaan seumur hidup tanpa evaluasi kinerja",
+          "Pemimpin selalu mengambil alih semua keputusan sulit"
+        ],
+        ans: 1,
+        exp: "Psychological safety memungkinkan keterbukaan ide, pembelajaran cepat dari kesalahan, dan kolaborasi tanpa rasa takut dicemooh."
+      },
+      {
+        id: "14-7", ch: 14, type: "Manajemen Konflik", concept: "Task Conflict vs. Relationship Conflict",
+        q: "Perbedaan pendapat mengenai strategi pemasaran terbaik atau alokasi anggaran proyek berdasarkan data disebut ________, dan dalam kadar moderat hal ini justru bermanfaat bagi kualitas keputusan tim.",
+        opts: [
+          "Relationship conflict",
+          "Task conflict",
+          "Social loafing",
+          "Avoiding style"
+        ],
+        ans: 1,
+        exp: "Task conflict (perbedaan sudut pandang terkait tugas/isi kerja) mendorong pemikiran kritis dan mencegah groupthink, sedangkan relationship conflict (ketidaksukaan personal) selalu merusak kinerja tim."
+      },
+      {
+        id: "14-8", ch: 14, type: "Negosiasi", concept: "Integrative vs. Distributive Negotiation",
+        q: "Pendekatan negosiasi kolaboratif yang berupaya memperbesar 'kue' nilai sehingga kedua belah pihak memperoleh solusi saling menguntungkan (win-win) dalam hubungan jangka panjang disebut...",
+        opts: [
+          "Distributive negotiation",
+          "Integrative negotiation",
+          "Competing style",
+          "Zero-sum bargaining"
+        ],
+        ans: 1,
+        exp: "Integrative negotiation berfokus pada kepentingan bersama dan solusi kreatif win-win, berbeda dengan distributive negotiation yang memperebutkan sumber daya tetap (win-lose)."
+      },
+
+      // -------------------- CHAPTER 15: MANAGING QUALITY AND PERFORMANCE --------------------
+      {
+        id: "15-1", ch: 15, type: "Konsep Dasar", concept: "Four Steps of Feedback Control Model",
+        q: "Urutan yang benar dari empat langkah dalam Feedback Control Model untuk pengendalian organisasi adalah...",
+        opts: [
+          "Ukur kinerja aktual → Tetapkan standar → Ambil tindakan korektif → Bandingkan kinerja dengan standar",
+          "Tetapkan standar kinerja → Ukur kinerja aktual → Bandingkan kinerja dengan standar → Ambil tindakan korektif",
+          "Ambil tindakan korektif → Tetapkan standar → Bandingkan hasil → Ukur kinerja",
+          "Susun anggaran → Audit eksternal → Berikan bonus → Tutup buku"
+        ],
+        ans: 1,
+        exp: "Empat langkah kontrol umpan balik: (1) Establish standards of performance, (2) Measure actual performance, (3) Compare performance to standards, dan (4) Take corrective action jika ada deviasi."
+      },
+      {
+        id: "15-2", ch: 15, type: "Alat Kontrol Strategis", concept: "Balanced Scorecard (Four Perspectives)",
+        q: "Sistem pengendalian manajemen komprehensif yang menyeimbangkan indikator keuangan tradisional dengan ukuran operasional pada tiga perspektif lain—yakni Customer Service, Internal Business Processes, dan Potential for Learning and Growth—adalah...",
+        opts: [
+          "Zero-based budgeting",
+          "Balanced Scorecard",
+          "Six Sigma DMAIC",
+          "Activity-based costing"
+        ],
+        ans: 1,
+        exp: "Balanced Scorecard memastikan manajer memantau kinerja jangka pendek (keuangan) sekaligus pendorong nilai jangka panjang (pelanggan, proses internal, dan pembelajaran/pertumbuhan)."
+      },
+      {
+        id: "15-3", ch: 15, type: "Filosofi Kontrol", concept: "Hierarchical vs. Decentralized Control",
+        q: "Organisasi yang menerapkan 'decentralized control' tidak mengandalkan aturan birokratis yang kaku dan pengawasan ketat, melainkan mengandalkan...",
+        opts: [
+          "Otoritas posisi puncak dan sistem denda otomatis",
+          "Nilai budaya bersama, komitmen karyawan, tujuan bersama, dan pengendalian diri (self-control)",
+          "Pemisahan total antara manajer dan tim operasional",
+          "Pengurangan pelatihan karyawan"
+        ],
+        ans: 1,
+        exp: "Decentralized control bertumpu pada budaya organisasi yang kuat, norma kelompok, dan karyawan yang terberdayakan untuk mengendalikan kinerjanya sendiri."
+      },
+      {
+        id: "15-4", ch: 15, type: "Isu Kontemporer", concept: "Algorithmic Control & Auto-Analytics",
+        q: "Penggunaan perangkat lunak cerdas dan algoritma untuk memantau produktivitas pekerja secara real-time, mengatur penugasan otomatis, serta mengevaluasi skor kinerja tanpa campur tangan langsung manajer manusia disebut...",
+        opts: [
+          "Open-book management",
+          "Algorithmic control",
+          "Bottom-up budgeting",
+          "Benchmarking kualitatif"
+        ],
+        ans: 1,
+        exp: "Algorithmic control (dan auto-analytics) meningkatkan efisiensi data, namun menimbulkan dilema etika terkait privasi karyawan, stres tinggi, dan hilangnya empati manusia."
+      },
+      {
+        id: "15-5", ch: 15, type: "Manajemen Kualitas", concept: "Total Quality Management (TQM) & Benchmarking",
+        q: "Proses berkesinambungan untuk mengukur produk, layanan, dan praktik kerja perusahaan terhadap pesaing terkuat atau pemimpin industri terbaik guna menemukan cara perbaikan kinerja disebut...",
+        opts: [
+          "Outsourcing",
+          "Benchmarking",
+          "Zero-based budgeting",
+          "Liquidity analysis"
+        ],
+        ans: 1,
+        exp: "Benchmarking membantu organisasi mempelajari praktik terbaik (best practices) dari pemimpin industri untuk meningkatkan standar kualitas dan efisiensi internal."
+      },
+      {
+        id: "15-6", ch: 15, type: "Manajemen Kualitas", concept: "Six Sigma Quality Standard",
+        q: "Dalam metodologi peningkatan kualitas Six Sigma, target tingkat kecacatan produk atau layanan yang ingin dicapai adalah tidak lebih dari...",
+        opts: [
+          "3,4 cacat per satu juta peluang (defects per million opportunities)",
+          "34 cacat per seribu unit",
+          "1 persen dari total produksi tahunan",
+          "50 cacat per bulan"
+        ],
+        ans: 0,
+        exp: "Six Sigma menetapkan standar kualitas sangat tinggi dengan batas maksimal 3,4 kecacatan per juta peluang melalui siklus DMAIC (Define, Measure, Analyze, Improve, Control)."
+      },
+      {
+        id: "15-7", ch: 15, type: "Kontrol Keuangan", concept: "Bottom-Up Budgeting & Open-Book Management",
+        q: "Pendekatan penganggaran di mana manajer tingkat bawah dan menengah memperkirakan kebutuhan sumber daya departemen mereka lalu mengajukannya ke manajemen puncak untuk disetujui disebut...",
+        opts: [
+          "Top-down budgeting",
+          "Bottom-up budgeting",
+          "Balance sheet auditing",
+          "Capital rationing"
+        ],
+        ans: 1,
+        exp: "Bottom-up budgeting meningkatkan akurasi estimasi operasional serta rasa memiliki (komitmen) manajer lini terhadap target anggaran yang disepakati."
+      },
+      {
+        id: "15-8", ch: 15, type: "Kontrol Keuangan", concept: "Liquidity vs. Profitability Ratios",
+        q: "Rasio keuangan seperti 'Current Ratio' (aset lancar dibagi kewajiban lancar) digunakan manajer dan kreditur terutama untuk menilai...",
+        opts: [
+          "Kemampuan organisasi melunasi kewajiban utang jangka pendeknya tepat waktu (Liquidity)",
+          "Kecepatan perputaran persediaan di gudang",
+          "Tingkat kepuasan karyawan terhadap bonus",
+          "Pangsa pasar relatif terhadap kompetitor"
+        ],
+        ans: 0,
+        exp: "Liquidity ratios mengukur kemampuan perusahaan memenuhi kewajiban finansial jangka pendek yang segera jatuh tempo."
+      }
+    ];
+
+    // =========================================================================
+    // 3. CASE STUDY / ESSAY DRILL BANK (18 CASES: 2 PER CHAPTER FOR CH. 7–15)
+    // =========================================================================
+    const CASE_STUDIES = [
+      // CHAPTER 7
+      {
+        ch: 7, topic: "Divisional vs. Functional Structure",
+        title: "Kasus 7A: Ekspansi Ritel Nusantara ke 5 Pulau",
+        scenario: "PT Nusantara Gaya awalnya beroperasi hanya di Jakarta dengan struktur fungsional (Pemasaran, Keuangan, Operasi, SDM). Setelah membuka 45 gerai di Sumatra, Kalimantan, Sulawesi, dan Bali, manajer cabang mengeluh karena setiap promosi lokal dan penyesuaian stok musiman harus menunggu persetujuan kantor pusat Jakarta selama berminggu-minggu.",
+        prompt: "Mengapa struktur fungsional mulai menghambat perusahaan ini, dan struktur alternatif apa yang sebaiknya diterapkan beserta risikonya?",
+        rubric: [
+          "Kelemahan struktur fungsional: lambat merespons perubahan pasar lokal/regional dan pengambilan keputusan menumpuk di puncak.",
+          "Rekomendasi struktur: Geographic Divisional Structure (pengelompokan divisi berdasarkan wilayah/pulau).",
+          "Keunggulan: respons cepat terhadap selera konsumen lokal dan koordinasi kuat di setiap wilayah.",
+          "Risiko yang harus diantisipasi: duplikasi fungsi/biaya (setiap wilayah punya tim pemasaran/SDM sendiri) dan berkurangnya spesialisasi teknis mendalam."
+        ],
+        model: "Struktur fungsional mengalami kemacetan komunikasi (bottleneck) saat organisasi tumbuh secara geografis karena semua keputusan terpusat di Jakarta. Perusahaan sebaiknya beralih ke Geographic Divisional Structure di mana tiap pulau memiliki otonomi mengelola stok dan promosi lokal secara cepat, sambil mengantisipasi risiko duplikasi sumber daya antar-divisi."
+      },
+      {
+        ch: 7, topic: "Matrix Structure & Horizontal Coordination",
+        title: "Kasus 7B: Kebingungan Dua Bos di Agensi Kreatif",
+        scenario: "Di Studio Kreatif Warna, seorang ilustrator 3D melaporkan perkembangan teknisnya kepada Kepala Divisi Desain, tetapi di saat yang sama ia juga mendapat instruksi mendadak dari Manajer Akun Klien Otomotif yang bertentangan dengan standar kualitas divisi.",
+        prompt: "Identifikasi desain struktur yang sedang digunakan agensi ini dan jelaskan langkah manajerial agar struktur tersebut berjalan efektif!",
+        rubric: [
+          "Identifikasi struktur: Matrix Structure (menggabungkan jalur fungsional dan proyek/klien).",
+          "Masalah utama: Dual authority (dua jalur komando) yang memicu konflik prioritas dan stres karyawan.",
+          "Solusi manajerial: melatih manajer fungsional dan manajer proyek dalam keterampilan negosiasi/resolusi konflik serta mengadakan rapat sinkronisasi rutin untuk menyepakati prioritas jadwal."
+        ],
+        model: "Agensi menggunakan Matrix Structure yang menciptakan dual chain of command. Agar efektif, pimpinan puncak perlu memperjelas pembagian wewenang (manajer fungsional mengatur standar teknis & pengembangan karier, manajer proyek mengatur jadwal & pengiriman klien) serta memfasilitasi komunikasi kolaboratif antar-kedua pemimpin jalur."
+      },
+
+      // CHAPTER 8
+      {
+        ch: 8, topic: "Lewin's Change Model & Resistance to Change",
+        title: "Kasus 8A: Penolakan Sistem ERP Baru di Pabrik Tekstil",
+        scenario: "Manajemen PT Sandang Jaya membeli perangkat lunak ERP canggih dan langsung mewajibkan seluruh supervisor gudang menggunakannya mulai Senin depan tanpa penjelasan sebelumnya. Akibatnya, banyak supervisor tetap mencatat stok secara manual di buku tulis dan menyalahkan sistem baru sebagai 'rumit dan membuang waktu'.",
+        prompt: "Analisis kegagalan implementasi ini menggunakan model 3 tahap Kurt Lewin dan berikan 3 taktik mengatasi resistensi perubahan!",
+        rubric: [
+          "Kesalahan fatal: manajemen melompati tahap 'Unfreezing' sehingga karyawan tidak memahami urgensi perubahan dan merasa terancam kehilangan kompetensi.",
+          "Taktik 1 (Communication & Education): menjelaskan manfaat sistem baru dan alasan bisnisnya secara transparan.",
+          "Taktik 2 (Participation): melibatkan perwakilan supervisor gudang dalam uji coba dan penyesuaian alur kerja.",
+          "Taktik 3 (Training & Support): memberikan pelatihan intensif dan pendampingan teknis sebelum sistem lama dimatikan, lalu melakukan 'Refreezing' melalui apresiasi."
+        ],
+        model: "Manajemen gagal melakukan tahap Unfreezing menurut model Kurt Lewin, sehingga karyawan mempertahankan kebiasaan lama akibat rasa takut tidak mampu mengoperasikan sistem baru. Solusinya adalah mengedukasi urgensi perubahan, memberikan pelatihan praktis yang memadai, serta melibatkan supervisor dalam proses transisi sebelum mengukuhkan perilaku baru (Refreezing)."
+      },
+      {
+        ch: 8, topic: "Ambidextrous Organization & Idea Champions",
+        title: "Kasus 8B: Bank Konvensional Melawan FinTech",
+        scenario: "Sebuah bank nasional mapan sangat efisien mengelola kredit korporasi dengan prosedur ketat, tetapi selalu gagal meluncurkan aplikasi pembayaran digital baru karena ide kreatif staf muda terhambat oleh birokrasi persetujuan berlapis.",
+        prompt: "Bagaimana bank ini dapat menerapkan pendekatan 'ambidextrous' dan memanfaatkan peran 'idea champion' serta 'sponsor'?",
+        rubric: [
+          "Ambidextrous approach: membentuk unit ventura/inkubator digital terpisah (skunkworks) dengan struktur organik dan fleksibel untuk bereksperimen, sementara bisnis inti tetap menjaga efisiensi mekanistik.",
+          "Idea champion: menunjuk penggerak inovatif yang gigih merancang prototipe aplikasi dan menggalang dukungan tim.",
+          "Sponsor: menugaskan eksekutif senior untuk melindungi tim inovasi dari birokrasi kaku dan menjamin pendanaan."
+        ],
+        model: "Bank dapat menerapkan pendekatan ambidextrous dengan mendirikan unit inovasi digital otonom (skunkworks) yang bebas dari aturan kaku perbankan tradisional. Di dalamnya, seorang idea champion memimpin pengembangan produk, dilindungi oleh eksekutif sponsor agar ide dapat diuji cepat sebelum diintegrasikan ke skala bank secara luas."
+      },
+
+      // CHAPTER 9
+      {
+        ch: 9, topic: "Selection Process & Realistic Job Preview",
+        title: "Kasus 9A: Tingginya Turnover Staf Baru di Perusahaan Logistik",
+        scenario: "Sebuah perusahaan e-commerce merekrut 50 koordinator gudang baru setiap kuartal dengan janji 'lingkungan kerja startup yang santai'. Namun 60% dari mereka mengundurkan diri dalam 2 bulan pertama setelah mengetahui bahwa pekerjaan menuntut shift malam dan target pemrosesan paket yang sangat padat.",
+        prompt: "Diagnosis masalah dalam proses rekrutmen/seleksi perusahaan ini dan usulkan perbaikan berbasis konsep HRM Chapter 9!",
+        rubric: [
+          "Diagnosis: tidak adanya Realistic Job Preview (RJP) saat rekrutmen serta kemungkinan job description/specification yang tidak akurat.",
+          "Solusi 1: Menerapkan Realistic Job Preview (RJP) yang menyampaikan secara jujur tuntutan shift malam dan ritme kerja cepat agar kandidat menyaring diri sendiri (self-selection).",
+          "Solusi 2: Memperbarui Job Analysis (job description & job specification) dan menggunakan wawancara terstruktur serta simulasi kerja (work sample test) yang valid."
+        ],
+        model: "Tingginya turnover awal dipicu oleh ekspektasi yang keliru akibat promosi kerja yang terlalu manis. Perusahaan harus menerapkan Realistic Job Preview (RJP) untuk menampilkan realitas positif dan tantangan shift malam secara jujur, didukung job specification yang akurat serta tes simulasi kerja sebelum penawaran kerja diberikan."
+      },
+      {
+        ch: 9, topic: "Performance Appraisal & 360-Degree Feedback",
+        title: "Kasus 9B: Bias Penilaian Kinerja Manajer Proyek",
+        scenario: "Di sebuah perusahaan IT, penilaian kinerja tahunan hanya dilakukan oleh satu manajer divisi. Banyak pengembang perangkat lunak mengeluh bahwa penilaian sangat subjektif—karyawan yang dekat secara personal atau menonjol dalam 2 minggu terakhir selalu mendapat bonus tertinggi.",
+        prompt: "Identifikasi dua jenis kesalahan penilaian (appraisal errors) yang terjadi dan jelaskan bagaimana 360-degree feedback dapat memperbaiki objektivitas!",
+        rubric: [
+          "Appraisal errors: Halo effect (satu kesan positif memengaruhi seluruh skor) dan Recency error (hanya menilai kejadian 2 minggu terakhir dibanding kinerja setahun penuh).",
+          "Solusi 360-degree feedback: mengumpulkan masukan kinerja dari berbagai pihak—atasan, rekan satu tim (peers), bawahan, dan klien—sehingga evaluasi lebih adil, menyeluruh, dan berfokus pada pengembangan."
+        ],
+        model: "Sistem tunggal tersebut rentan terhadap Halo Effect dan Recency Error. Dengan mengadopsi 360-degree feedback, evaluasi melibatkan rekan sejawat, bawahan, atasan, dan klien sehingga kontribusi harian sepanjang tahun terekam lebih objektif daripada sekadar kedekatan personal dengan satu penilai."
+      },
+
+      // CHAPTER 10
+      {
+        ch: 10, topic: "Attribution Theory & Cognitive Dissonance",
+        title: "Kasus 10A: Konflik Penilaian antara Supervisor dan Staf Penjualan",
+        scenario: "Penjualan kuartal ini turun 15%. Supervisor menyimpulkan tim penjualannya malas dan kurang berinisiatif. Sebaliknya, tim penjualan menegaskan penurunan terjadi karena pesaing baru menurunkan harga 30% dan pasokan barang dari gudang sering terlambat.",
+        prompt: "Jelaskan fenomena persepsi yang terjadi pada kedua belah pihak menggunakan Attribution Theory dan berikan saran agar manajer lebih objektif!",
+        rubric: [
+          "Fundamental Attribution Error pada supervisor: cenderung menyalahkan faktor internal karyawan (malas) dan mengabaikan faktor eksternal (harga pesaing & pasokan).",
+          "Self-Serving Bias pada staf: mengaitkan kegagalan sepenuhnya pada faktor eksternal demi melindungi harga diri.",
+          "Saran objektif: mengevaluasi tiga kriteria atribusi Kelley—Distinctiveness (apakah hanya terjadi pada tugas ini?), Consensus (apakah semua staf mengalami hal sama?), dan Consistency (apakah terjadi terus-menerus?)."
+        ],
+        model: "Supervisor mengalami Fundamental Attribution Error dengan menyalahkan karakter internal staf, sementara staf menunjukkan Self-Serving Bias dengan menyalahkan kondisi luar sepenuhnya. Manajer perlu menguji faktor Consensus (jika hampir seluruh staf turun penjualannya secara bersamaan, penyebab utamanya kemungkinan besar faktor eksternal seperti harga pesaing)."
+      },
+      {
+        ch: 10, topic: "Big Five Personality, Grit, & Emotional Intelligence",
+        title: "Kasus 10B: Memilih Pemimpin Tim Layanan Pelanggan Krisis",
+        scenario: "Perusahaan telekomunikasi mencari kepala unit penanganan keluhan pelanggan darurat yang setiap hari menghadapi pelanggan marah dan gangguan jaringan tak terduga.",
+        prompt: "Profil kepribadian apa yang paling ideal berdasarkan Big Five Personality, Emotional Intelligence (EQ), dan Grit?",
+        rubric: [
+          "Big Five: Emotional Stability tinggi (tenang di bawah tekanan), Conscientiousness tinggi (tuntas menyelesaikan masalah), dan Agreeableness tinggi (empatik & kooperatif).",
+          "Emotional Intelligence (EQ): Self-management kuat agar tidak terpancing emosi pelanggan serta Social awareness (empathy).",
+          "Grit: ketekunan jangka panjang untuk tetap tangguh menghadapi keluhan berulang tanpa mudah menyerah."
+        ],
+        model: "Kandidat ideal memerlukan skor tinggi pada Emotional Stability, Conscientiousness, dan Agreeableness dalam Big Five. Selain itu, dibutuhkan Emotional Intelligence tinggi (terutama self-management dan empati) untuk meredakan kemarahan pelanggan serta Grit agar tetap tekun menyelesaikan krisis operasional."
+      },
+
+      // CHAPTER 11
+      {
+        ch: 11, topic: "Situational Leadership (Hersey & Blanchard)",
+        title: "Kasus 11A: Menyesuaikan Gaya Memimpin pada Dua Anggota Tim Berbeda",
+        scenario: "Nadia memimpin dua analis data: (1) Bima, lulusan baru yang sangat antusias tetapi belum menguasai perangkat lunak analitik perusahaan; dan (2) Sari, analis senior berpengalaman 7 tahun yang sangat kompeten dan mandiri.",
+        prompt: "Tentukan gaya kepemimpinan yang paling tepat bagi Bima dan Sari menurut model Situational Leadership Hersey & Blanchard beserta alasannya!",
+        rubric: [
+          "Untuk Bima (kesiapan rendah/menengah—mau tapi belum mampu): gunakan gaya Telling (S1) atau Selling (S2) dengan arahan tugas yang jelas, pelatihan langkah demi langkah, dan dorongan semangat.",
+          "Untuk Sari (kesiapan tinggi—mampu dan percaya diri): gunakan gaya Delegating (S4) dengan memberikan otonomi penuh tanpa pengawasan mikro."
+        ],
+        model: "Berdasarkan model Hersey & Blanchard, Nadia harus menerapkan gaya Selling/Telling (tinggi arahan tugas) kepada Bima agar ia cepat menguasai standar teknis, sementara kepada Sari yang kesiapannya sudah tinggi diterapkan gaya Delegating agar Sari leluasa berinovasi tanpa merasa dikekang."
+      },
+      {
+        ch: 11, topic: "Level 5 Leadership & Servant Leadership",
+        title: "Kasus 11B: Transformasi Rumah Sakit Daerah",
+        scenario: "Direktur baru sebuah rumah sakit umum menolak fasilitas mobil mewah, rutin berkeliling menyapa perawat malam untuk menanyakan hambatan kerja mereka, dan selalu memuji tim medis saat rumah sakit meraih akreditasi tertinggi—namun ia sangat tegas memecat vendor yang menyuplai obat di bawah standar.",
+        prompt: "Identifikasi pendekatan kepemimpinan yang tercermin dalam perilaku direktur tersebut berdasarkan Chapter 11!",
+        rubric: [
+          "Level 5 Leadership: perpaduan kerendahan hati pribadi (menolak kemewahan, memberi kredit pada tim) dan tekad profesional yang tegas demi kualitas pasien.",
+          "Servant Leadership: mendengarkan dan melayani kebutuhan perawat/staf garda depan agar mereka dapat memberikan pelayanan terbaik bagi pasien."
+        ],
+        model: "Direktur tersebut memadukan Level 5 Leadership dan Servant Leadership. Ia menunjukkan kerendahan hati serta fokus melayani staf medis di lapangan, namun tetap mempertahankan standar integritas dan kualitas yang tidak bisa ditawar demi keselamatan pasien."
+      },
+
+      // CHAPTER 12
+      {
+        ch: 12, topic: "Herzberg's Two-Factor Theory & Job Characteristics Model",
+        title: "Kasus 12A: Mengapa Kenaikan Gaji Tidak Menghentikan Kebosanan Tim IT?",
+        scenario: "Sebuah perusahaan asuransi menaikkan gaji pokok dan memperbagus ruang istirahat tim programmer-nya. Meski keluhan soal gaji hilang, para programmer tetap merasa bosan, apatis, dan kurang bergairah karena pekerjaan mereka hanya menyalin kode standar tanpa wewenang merancang fitur.",
+        prompt: "Jelaskan fenomena ini menggunakan Herzberg's Two-Factor Theory dan usulkan solusi berbasis Job Enrichment / Job Characteristics Model!",
+        rubric: [
+          "Analisis Herzberg: Gaji dan fasilitas kantor adalah Hygiene Factors—perbaikannya hanya menghilangkan ketidakpuasan, bukan menciptakan motivasi intrinsik.",
+          "Motivators yang hilang: pekerjaan menantang, tanggung jawab, pengakuan, dan peluang pertumbuhan.",
+          "Solusi Job Enrichment / JCM: memperkaya pekerjaan dengan meningkatkan Autonomy (kebebasan merancang arsitektur kode), Skill Variety, serta Task Identity (menangani fitur dari awal hingga rilis)."
+        ],
+        model: "Menurut Herzberg, kenaikan gaji dan ruang istirahat hanyalah hygiene factors yang mencegah ketidakpuasan, tetapi tidak memicu motivasi tinggi. Manajemen perlu melakukan job enrichment berdasarkan Job Characteristics Model dengan memberi programmer otonomi merancang fitur utuh (task identity) dan variasi tantangan teknis."
+      },
+      {
+        ch: 12, topic: "Expectancy Theory & Equity Theory",
+        title: "Kasus 12B: Runtuhnya Semangat Tim Penjualan Akhir Tahun",
+        scenario: "Manajemen menjanjikan liburan ke luar negeri bagi staf penjualan yang mencapai target 120%. Namun di akhir tahun, perusahaan membatalkan janji itu dengan alasan efisiensi anggaran dan menggantinya dengan sertifikat cetak biasa.",
+        prompt: "Analisis dampak keputusan ini menggunakan Expectancy Theory (Vroom) dan Equity Theory!",
+        rubric: [
+          "Expectancy Theory: merusak hubungan Performance-to-Outcome (P→O / Instrumentality) di masa depan karena karyawan tidak lagi percaya janji imbalan manajemen, serta sertifikat memiliki Valence rendah.",
+          "Equity Theory: menciptakan persepsi ketidakadilan (under-reward inequity) karena outcome yang diterima jauh di bawah input kerja keras yang telah dikorbankan, sehingga karyawan akan menurunkan usaha mereka tahun depan."
+        ],
+        model: "Pembatalan bonus menghancurkan komponen Instrumentality (P→O) dalam Expectancy Theory karena karyawan kehilangan kepercayaan bahwa pencapaian target akan berbuah imbalan yang dijanjikan. Selain itu, berdasarkan Equity Theory, ketidakseimbangan rasio input-outcome ini akan mendorong karyawan mengurangi upaya kerja mereka pada periode berikutnya."
+      },
+
+      // CHAPTER 13
+      {
+        ch: 13, topic: "Channel Richness & Open Communication",
+        title: "Kasus 13A: Pengumuman Restrukturisasi Lewat Email Massal",
+        scenario: "CEO sebuah perusahaan media mengirimkan email pengumuman bahwa tiga divisi akan digabung dan sejumlah posisi akan dihapus bulan depan, tanpa sesi tanya jawab. Dalam hitungan jam, kantor dipenuhi kepanikan, rumor liar di grup obrolan, dan penurunan produktivitas drastis.",
+        prompt: "Evaluasi kesalahan pemilihan saluran komunikasi CEO berdasarkan konsep Channel Richness dan sarankan langkah perbaikan!",
+        rubric: [
+          "Kesalahan Channel Richness: email massal adalah saluran miskin (lean channel) yang hanya cocok untuk informasi rutin/jelas, bukan pesan non-rutin yang ambigu dan emosional.",
+          "Dampak: memicu grapevine negatif/rumor karena tidak ada umpan balik langsung dan empati nonverbal.",
+          "Langkah perbaikan: gunakan saluran kaya (rich channel) seperti pertemuan tatap muka (town hall meeting) dan sesi diskusi kelompok kecil dengan manajer lini untuk menjawab kekhawatiran karyawan secara jujur."
+        ],
+        model: "Restrukturisasi adalah pesan non-rutin dengan dampak emosional tinggi sehingga membutuhkan saluran komunikasi kaya (high channel richness) seperti tatap muka langsung. Penggunaan email (lean channel) menghilangkan isyarat empati dan umpan balik seketika, yang akhirnya memicu rumor grapevine dan kecemasan."
+      },
+      {
+        ch: 13, topic: "Candor ('I' Statements) & Active Listening",
+        title: "Kasus 13B: Teguran Manajer yang Memicu Pertengkaran",
+        scenario: "Saat melihat laporan keuangan terlambat, Manajer Dodi berkata di depan tim: 'Kamu memang tidak pernah becus mengatur waktu dan selalu menyusahkan divisi lain!' Bawahan tersebut langsung membela diri dengan nada tinggi.",
+        prompt: "Ubah teguran tersebut menggunakan prinsip 'Candor' dan 'I' statements, serta jelaskan peran Active Listening dalam menyelesaikan masalah!",
+        rubric: [
+          "Kelemahan 'You' statement: menyerang pribadi penerima sehingga memicu sikap defensif dan permusuhan.",
+          "Contoh 'I' statement: 'Saya khawatir keterlambatan laporan hari ini membuat tim audit kesulitan menyelesaikan rekap tepat waktu. Bagaimana kita bisa mengatasinya bersama?'",
+          "Active Listening: mendengarkan hambatan nyata yang dihadapi bawahan tanpa menyela, memparafrasekan kendalanya, lalu menyepakati solusi bersama."
+        ],
+        model: "Kalimat 'You' yang menyalahkan memicu pertahanan diri. Dengan 'I' statements yang berfokus pada dampak situasi nyata serta mendengarkan secara aktif (active listening) kendala teknis yang dihadapi staf, manajer dapat menjaga keterusterangan (candor) tanpa merusak harga diri karyawan."
+      },
+
+      // CHAPTER 14
+      {
+        ch: 14, topic: "Tuckman's Stages & Lencioni's Five Dysfunctions",
+        title: "Kasus 14A: Tim Proyek Baru yang Saling Diam di Rapat",
+        scenario: "Sebuah tim lintas fungsi baru dibentuk 3 minggu lalu. Dalam setiap rapat, tidak ada anggota yang berani mengkritik ide ketua tim ataupun mengakui jika mereka kesulitan memahami spesifikasi teknis karena takut dianggap tidak kompeten.",
+        prompt: "Analisis kondisi tim ini menggunakan Lencioni's Five Dysfunctions, Psychological Safety, dan tahapan Tuckman!",
+        rubric: [
+          "Lencioni's Dysfunctions: tim mengalami 'Absence of Trust' yang berujung pada 'Fear of Conflict' (harmoni semu di permukaan).",
+          "Psychological Safety: belum terbentuknya rasa aman psikologis untuk mengakui ketidaktahuan atau berdiskusi kritis.",
+          "Solusi pemimpin: membangun psychological safety dengan mencontohkan kerentanan (pemimpin terbuka atas keterbatasannya), mendorong task conflict yang sehat, dan memfasilitasi transisi menuju tahap Norming."
+        ],
+        model: "Tim ini terjebak dalam Absence of Trust dan Fear of Conflict (model Lencioni) karena rendahnya Psychological Safety. Pemimpin tim perlu mendorong keterbukaan, menegaskan bahwa bertanya dan mengkritisi ide (task conflict) sangat dihargai, sehingga tim dapat melewati tahap awal menuju Norming dan Performing."
+      },
+      {
+        ch: 14, topic: "Conflict Resolution Styles & Integrative Negotiation",
+        title: "Kasus 14B: Rebutan Anggaran Pemasaran vs. Riset Produk",
+        scenario: "Manajer Pemasaran meminta seluruh sisa dana kuartal ini untuk kampanye iklan peluncuran, sementara Manajer R&D bersikeras dana tersebut dipakai untuk menyempurnakan fitur keamanan produk. Keduanya sama-sama memiliki argumen krusial bagi keberhasilan produk.",
+        prompt: "Gaya penanganan konflik dan pendekatan negosiasi apa yang paling tepat digunakan kedua manajer tersebut?",
+        rubric: [
+          "Gaya konflik: Collaborating style (tinggi ketegasan/assertiveness dan tinggi kerja sama/cooperativeness), karena kedua isu terlalu penting untuk dikompromikan begitu saja.",
+          "Pendekatan negosiasi: Integrative Negotiation (win-win) dengan menggali kepentingan mendasar kedua pihak (keberhasilan peluncuran produk jangka panjang).",
+          "Contoh solusi kreatif: membagi peluncuran menjadi tahap beta terbatas dengan biaya iklan terarah sambil menyelesaikan penyempurnaan fitur utama."
+        ],
+        model: "Karena kepentingan kedua departemen sama-sama vital bagi keberhasilan produk, gaya Collaborating dan Integrative Negotiation adalah pilihan terbaik. Alih-alih berebut anggaran secara win-lose (distributive), keduanya dapat merancang peluncuran bertahap yang memadukan penyempurnaan fitur R&D dengan kampanye pemasaran digital berbiaya efisien."
+      },
+
+      // CHAPTER 15
+      {
+        ch: 15, topic: "Balanced Scorecard & Decentralized Control",
+        title: "Kasus 15A: Laba Naik Sesaat, tetapi Pelanggan dan Talenta Kabur",
+        scenario: "Sebuah jaringan kafe mencapai target laba bersih tahun ini dengan memotong anggaran pelatihan barista dan menggunakan biji kopi kualitas lebih murah. Namun di akhir tahun, ulasan pelanggan anjlok dan tingkat pengunduran diri barista melonjak 45%.",
+        prompt: "Jelaskan kelemahan sistem kontrol perusahaan ini menggunakan konsep Balanced Scorecard dan sarankan indikator kontrol yang seimbang!",
+        rubric: [
+          "Kelemahan kontrol: terlalu bergantung pada indikator keuangan jangka pendek (lagging financial metrics) dan mengabaikan pendorong kinerja masa depan.",
+          "Balanced Scorecard 4 perspektif: (1) Financial (laba/pertumbuhan pendapatan), (2) Customer Service (skor kepuasan pelanggan & tingkat retensi pelanggan), (3) Internal Business Processes (kecepatan layanan & konsistensi kualitas kopi), dan (4) Learning & Growth (jam pelatihan barista, retensi karyawan, dan kepuasan kerja)."
+        ],
+        model: "Pemotongan biaya demi laba jangka pendek merusak aset jangka panjang perusahaan. Dengan menerapkan Balanced Scorecard, manajemen tidak hanya memantau rasio keuangan, tetapi juga mewajibkan target terukur pada kepuasan pelanggan, kualitas proses penyajian, serta retensi dan pelatihan barista."
+      },
+      {
+        ch: 15, topic: "Algorithmic Control & Feedback Control Model",
+        title: "Kasus 15B: Sistem Pemantauan Kurir Otomatis",
+        scenario: "Perusahaan pengiriman paket menerapkan algoritma AI yang secara otomatis menghitung detik berhenti setiap kurir dan langsung mengirimkan peringatan pemotongan insentif jika kurir terlambat 2 menit akibat kemacetan atau hujan deras.",
+        prompt: "Evaluasi dilema dari 'algorithmic control' ini berdasarkan Chapter 15 dan bagaimana langkah keempat dalam Feedback Control Model seharusnya dijalankan!",
+        rubric: [
+          "Dilema Algorithmic Control: memberikan efisiensi pengukuran data real-time, tetapi terlalu kaku, tidak peka terhadap konteks manusiawi/cuaca, meningkatkan stres, dan menurunkan moral pekerja.",
+          "Feedback Control Model (Langkah 3 & 4): saat membandingkan kinerja dengan standar, manajer perlu menganalisis penyebab deviasi (apakah faktor di luar kendali pekerja seperti hujan/macet) sebelum mengambil tindakan korektif yang adil."
+        ],
+        model: "Algorithmic control tanpa pertimbangan manusiawi memicu ketidakadilan dan stres tinggi karena mengabaikan faktor situasional seperti cuaca ekstrem. Dalam Feedback Control Model, penyimpangan dari standar harus dievaluasi akar penyebabnya terlebih dahulu oleh supervisor sebelum menjatuhkan sanksi korektif."
+      }
+    ];
+
+    // =========================================================================
+    // 4. APPLICATION STATE & SOUND SYNTHESIZER (WEB AUDIO API)
+    // =========================================================================
+    let state = {
+      mode: 'quiz',             // 'quiz' | 'case'
+      selectedChapter: 'all',   // 'all' | 7..15
+      sessionLimit: 0,          // 0 = all, 10, 25
+      shuffle: true,
+      soundEnabled: true,
+
+      // Quiz Session State
+      sessionQuestions: [],
+      currentIndex: 0,
+      answeredCurrent: false,
+      score: 0,
+      streak: 0,
+      bestStreak: 0,
+      correctCount: 0,
+      answeredCount: 0,
+      wrongQuestions: [],
+      chapterStats: {},         // { 7: { correct: 0, total: 0 }, ... }
+
+      // Persistent Mastery for Stickers
+      masteredPerChapter: { 7:0, 8:0, 9:0, 10:0, 11:0, 12:0, 13:0, 14:0, 15:0 },
+      answeredIds: new Set(),
+
+      // Case Study State
+      filteredCases: [...CASE_STUDIES],
+      caseIndex: 0,
+      caseRubricOpen: false,
+      masteredCaseIds: new Set()
+    };
+
+    // Lightweight Web Audio Sound Effects (No external URLs needed)
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+
+    function playTone(type) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new AudioCtx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        const now = audioCtx.currentTime;
+        if (type === 'correct') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.setValueAtTime(659.25, now + 0.08); // E5
+          osc.frequency.setValueAtTime(783.99, now + 0.16); // G5
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        } else if (type === 'wrong') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(165, now + 0.22);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } else if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(440, now);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+          osc.start(now);
+          osc.stop(now + 0.07);
+        }
+      } catch (e) {
+        // Ignore audio errors if blocked by browser policy
+      }
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      document.getElementById('btn-sound-toggle').textContent = state.soundEnabled ? '🔊' : '🔇';
+      if (state.soundEnabled) playTone('click');
+    }
+
+    // =========================================================================
+    // 5. INITIALIZATION & FILTER RENDERING
+    // =========================================================================
+    function initApp() {
+      renderChapterFilters();
+      startNewSession();
+      filterCases();
+      updateHUD();
+    }
+
+    function renderChapterFilters() {
+      const container = document.getElementById('chapter-filters');
+      let html = `
+        <button onclick="selectChapter('all')" data-ch="all"
+          class="ch-filter-btn px-2.5 py-2 rounded-xl text-xs font-extrabold border-2 transition cursor-pointer flex flex-col items-center justify-center text-center
+          ${state.selectedChapter === 'all' ? 'bg-[#F7CA44] text-[#231F20] border-white shadow' : 'bg-[#7B191D] text-white border-white/30 hover:border-white'}">
+          <span>SEMUA</span>
+          <span class="text-[10px] opacity-85 font-semibold">Ch. 7–15</span>
+        </button>
+      `;
+
+      CHAPTERS.forEach(c => {
+        const active = state.selectedChapter === c.id;
+        html += `
+          <button onclick="selectChapter(${c.id})" data-ch="${c.id}"
+            class="ch-filter-btn px-2 py-2 rounded-xl text-xs font-extrabold border-2 transition cursor-pointer flex flex-col items-center justify-center text-center
+            ${active ? 'bg-[#F7CA44] text-[#231F20] border-white shadow' : 'bg-[#7B191D] text-white border-white/30 hover:border-white'}">
+            <span>${c.short}</span>
+            <span class="text-[10px] opacity-85 font-semibold truncate w-full">${c.title.split(' ')[0]}</span>
+          </button>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function selectChapter(ch) {
+      playTone('click');
+      state.selectedChapter = ch;
+      renderChapterFilters();
+      if (state.mode === 'quiz') {
+        startNewSession();
+      } else {
+        filterCases();
+      }
+    }
+
+    function switchGameMode(mode) {
+      playTone('click');
+      state.mode = mode;
+
+      const btnQuiz = document.getElementById('mode-btn-quiz');
+      const btnCase = document.getElementById('mode-btn-case');
+      const arenaQuiz = document.getElementById('arena-quiz');
+      const arenaCase = document.getElementById('arena-case');
+      const quizControls = document.getElementById('quiz-controls-bar');
+
+      if (mode === 'quiz') {
+        btnQuiz.className = "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold border-2 transition cursor-pointer bg-[#F7CA44] text-[#231F20] border-white shadow";
+        btnCase.className = "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold border-2 transition cursor-pointer bg-[#7B191D] text-white border-white/40 hover:border-white";
+        arenaQuiz.classList.remove('hidden');
+        arenaCase.classList.add('hidden');
+        quizControls.classList.remove('hidden');
+        updateBankCountLabel();
+      } else {
+        btnCase.className = "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold border-2 transition cursor-pointer bg-[#F7CA44] text-[#231F20] border-white shadow";
+        btnQuiz.className = "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold border-2 transition cursor-pointer bg-[#7B191D] text-white border-white/40 hover:border-white";
+        arenaCase.classList.remove('hidden');
+        arenaQuiz.classList.add('hidden');
+        quizControls.classList.add('hidden');
+        filterCases();
+      }
+    }
+
+    function setSessionLimit(limit) {
+      playTone('click');
+      state.sessionLimit = limit;
+      document.querySelectorAll('.limit-btn').forEach(btn => {
+        const val = parseInt(btn.getAttribute('data-limit'), 10);
+        if (val === limit) {
+          btn.className = "limit-btn px-2.5 py-1 rounded-lg font-bold bg-[#F7CA44] text-[#231F20] transition cursor-pointer";
+        } else {
+          btn.className = "limit-btn px-2.5 py-1 rounded-lg font-bold bg-white/15 hover:bg-white/25 transition cursor-pointer";
+        }
+      });
+      startNewSession();
+    }
+
+    function toggleShuffle() {
+      playTone('click');
+      state.shuffle = !state.shuffle;
+      document.getElementById('shuffle-text').textContent = `Acak Soal: ${state.shuffle ? 'ON' : 'OFF'}`;
+      startNewSession();
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function updateBankCountLabel() {
+      const label = document.getElementById('bank-count-label');
+      if (state.mode === 'quiz') {
+        const totalAvail = state.selectedChapter === 'all'
+          ? QUESTIONS_BANK.length
+          : QUESTIONS_BANK.filter(q => q.ch === state.selectedChapter).length;
+        label.textContent = `Menampilkan ${state.sessionQuestions.length} dari ${totalAvail} soal tersedia`;
+      } else {
+        label.textContent = `Menampilkan ${state.filteredCases.length} skenario studi kasus`;
+      }
+    }
+
+    // =========================================================================
+    // 6. QUIZ SESSION ENGINE
+    // =========================================================================
+    function startNewSession(customPool = null) {
+      let pool = customPool
+        ? [...customPool]
+        : (state.selectedChapter === 'all'
+            ? [...QUESTIONS_BANK]
+            : QUESTIONS_BANK.filter(q => q.ch === state.selectedChapter));
+
+      if (state.shuffle) {
+        pool = shuffleArray(pool);
+      }
+
+      if (!customPool && state.sessionLimit > 0 && pool.length > state.sessionLimit) {
+        pool = pool.slice(0, state.sessionLimit);
+      }
+
+      state.sessionQuestions = pool;
+      state.currentIndex = 0;
+      state.answeredCurrent = false;
+      state.streak = 0;
+      state.bestStreak = 0;
+      state.correctCount = 0;
+      state.answeredCount = 0;
+      state.wrongQuestions = [];
+      state.chapterStats = {};
+
+      CHAPTERS.forEach(c => {
+        state.chapterStats[c.id] = { correct: 0, total: 0 };
+      });
+
+      document.getElementById('summary-stage').classList.add('hidden');
+      document.getElementById('question-stage').classList.remove('hidden');
+
+      updateBankCountLabel();
+      renderCurrentQuestion();
+      updateHUD();
+    }
+
+    function retryWrongQuestions() {
+      if (state.wrongQuestions.length === 0) return;
+      playTone('click');
+      startNewSession(state.wrongQuestions);
+    }
+
+    function renderCurrentQuestion() {
+      const q = state.sessionQuestions[state.currentIndex];
+      if (!q) return;
+
+      state.answeredCurrent = false;
+      const chInfo = CHAPTERS.find(c => c.id === q.ch);
+
+      document.getElementById('q-chapter-badge').textContent = `${chInfo.short}: ${chInfo.title}`;
+      document.getElementById('q-type-badge').textContent = q.type;
+      document.getElementById('q-counter').textContent = `Soal ${state.currentIndex + 1} / ${state.sessionQuestions.length}`;
+
+      const acc = state.answeredCount === 0 ? 0 : Math.round((state.correctCount / state.answeredCount) * 100);
+      document.getElementById('q-accuracy-live').textContent = `Akurasi: ${acc}%`;
+
+      const pct = ((state.currentIndex) / state.sessionQuestions.length) * 100;
+      document.getElementById('q-progress-bar').style.width = `${Math.max(4, pct)}%`;
+
+      document.getElementById('question-text').textContent = q.q;
+
+      // Render Options
+      const letters = ['A', 'B', 'C', 'D'];
+      const optionsContainer = document.getElementById('options-container');
+      optionsContainer.innerHTML = q.opts.map((optText, idx) => `
+        <button onclick="handleAnswer(${idx})" id="opt-btn-${idx}"
+          class="option-btn w-full text-left rounded-2xl p-3.5 sm:p-4 flex items-start gap-3.5 cursor-pointer group">
+          <span class="w-8 h-8 rounded-xl bg-[#FDF3CE] border-2 border-[#231F20] text-[#231F20] font-extrabold text-sm flex items-center justify-center shrink-0 group-hover:bg-[#1A3FB5] group-hover:text-white transition">
+            ${letters[idx]}
+          </span>
+          <span class="text-sm sm:text-base font-semibold text-[#231F20] leading-snug pt-0.5">
+            ${optText}
+          </span>
+        </button>
+      `).join('');
+
+      // Hide explanation box
+      document.getElementById('explanation-box').classList.add('hidden');
+    }
+
+    function handleAnswer(selectedIdx) {
+      if (state.answeredCurrent) return;
+      state.answeredCurrent = true;
+
+      const q = state.sessionQuestions[state.currentIndex];
+      const isCorrect = selectedIdx === q.ans;
+
+      state.answeredCount++;
+      state.chapterStats[q.ch].total++;
+
+      // Style all option buttons
+      q.opts.forEach((_, idx) => {
+        const btn = document.getElementById(`opt-btn-${idx}`);
+        btn.disabled = true;
+        if (idx === q.ans) {
+          btn.classList.add('option-correct');
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.classList.add('option-wrong');
+        } else {
+          btn.classList.add('option-dimmed');
+        }
+      });
+
+      const expBox = document.getElementById('explanation-box');
+      const expIcon = document.getElementById('exp-icon');
+      const expTitle = document.getElementById('exp-title');
+      const expTag = document.getElementById('exp-concept-tag');
+      const expText = document.getElementById('exp-text');
+
+      expTag.textContent = q.concept;
+      expText.textContent = q.exp;
+
+      if (isCorrect) {
+        playTone('correct');
+        state.correctCount++;
+        state.streak++;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+
+        const bonus = Math.min(state.streak * 2, 20);
+        state.score += (10 + bonus);
+        state.chapterStats[q.ch].correct++;
+
+        if (!state.answeredIds.has(q.id)) {
+          state.answeredIds.add(q.id);
+          state.masteredPerChapter[q.ch] = (state.masteredPerChapter[q.ch] || 0) + 1;
+        }
+
+        expBox.className = "mt-6 rounded-2xl border-2 p-4 sm:p-5 animate-pop bg-[#ECFDF5] border-[#15803D] text-[#14532D]";
+        expIcon.textContent = "🎉";
+        expTitle.textContent = `Jawaban Tepat! (+${10 + bonus} XP)`;
+      } else {
+        playTone('wrong');
+        state.streak = 0;
+        state.wrongQuestions.push(q);
+
+        expBox.className = "mt-6 rounded-2xl border-2 p-4 sm:p-5 animate-pop bg-[#FEF2F2] border-[#B91C1C] text-[#7F1D1D]";
+        expIcon.textContent = "💡";
+        expTitle.textContent = "Belum Tepat — Cek Penjelasan Konsepnya:";
+      }
+
+      const btnNext = document.getElementById('btn-next-q');
+      btnNext.innerHTML = state.currentIndex === state.sessionQuestions.length - 1
+        ? `<span>Lihat Hasil Evaluasi</span><span>★</span>`
+        : `<span>Soal Berikutnya</span><span>→</span>`;
+
+      expBox.classList.remove('hidden');
+
+      const acc = Math.round((state.correctCount / state.answeredCount) * 100);
+      document.getElementById('q-accuracy-live').textContent = `Akurasi: ${acc}%`;
+      updateHUD();
+    }
+
+    function nextQuestion() {
+      playTone('click');
+      if (state.currentIndex < state.sessionQuestions.length - 1) {
+        state.currentIndex++;
+        renderCurrentQuestion();
+      } else {
+        showSessionSummary();
+      }
+    }
+
+    function showSessionSummary() {
+      document.getElementById('q-progress-bar').style.width = '100%';
+      document.getElementById('question-stage').classList.add('hidden');
+      document.getElementById('summary-stage').classList.remove('hidden');
+
+      const acc = state.answeredCount === 0 ? 0 : Math.round((state.correctCount / state.answeredCount) * 100);
+      document.getElementById('sum-correct').textContent = `${state.correctCount}/${state.answeredCount}`;
+      document.getElementById('sum-accuracy').textContent = `${acc}%`;
+      document.getElementById('sum-streak').textContent = `${state.bestStreak}x`;
+
+      const subtitle = document.getElementById('summary-subtitle');
+      if (acc >= 85) {
+        subtitle.textContent = "Luar biasa! Pemahaman konsep manajemenmu sangat matang dan siap ujian.";
+      } else if (acc >= 65) {
+        subtitle.textContent = "Bagus! Ulangi beberapa soal yang salah untuk mengunci penguasaan 100%.";
+      } else {
+        subtitle.textContent = "Terus berlatih! Baca penjelasan tiap konsep dan coba ulangi soal yang keliru.";
+      }
+
+      // Render Breakdown per Chapter
+      const breakdownList = document.getElementById('chapter-breakdown-list');
+      breakdownList.innerHTML = CHAPTERS.map(c => {
+        const stat = state.chapterStats[c.id];
+        if (!stat || stat.total === 0) return '';
+        const chPct = Math.round((stat.correct / stat.total) * 100);
+        const barColor = chPct >= 75 ? 'bg-[#15803D]' : (chPct >= 50 ? 'bg-[#F7CA44]' : 'bg-[#F16A52]');
+        return `
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs sm:text-sm font-bold">
+              <span>${c.icon} ${c.short}: ${c.title}</span>
+              <span>${stat.correct}/${stat.total} (${chPct}%)</span>
+            </div>
+            <div class="w-full h-2.5 bg-[#FFF8EE] rounded-full overflow-hidden border border-[#E6D6B3]">
+              <div class="h-full ${barColor} rounded-full" style="width: ${chPct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const retryBtn = document.getElementById('btn-retry-wrong');
+      if (state.wrongQuestions.length > 0) {
+        retryBtn.classList.remove('hidden');
+        document.getElementById('wrong-count-btn').textContent = state.wrongQuestions.length;
+      } else {
+        retryBtn.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 7. CASE STUDY / ESSAY DRILL ENGINE
+    // =========================================================================
+    function filterCases() {
+      state.filteredCases = state.selectedChapter === 'all'
+        ? [...CASE_STUDIES]
+        : CASE_STUDIES.filter(cs => cs.ch === state.selectedChapter);
+      state.caseIndex = 0;
+      state.caseRubricOpen = false;
+      updateBankCountLabel();
+      renderCurrentCase();
+    }
+
+    function renderCurrentCase() {
+      const cs = state.filteredCases[state.caseIndex];
+      if (!cs) return;
+
+      const chInfo = CHAPTERS.find(c => c.id === cs.ch);
+      document.getElementById('case-counter').textContent = `${state.caseIndex + 1} / ${state.filteredCases.length}`;
+      document.getElementById('case-chapter-tag').textContent = `${chInfo.short}: ${chInfo.title}`;
+      document.getElementById('case-topic-tag').textContent = cs.topic;
+      document.getElementById('case-title').textContent = cs.title;
+      document.getElementById('case-scenario').textContent = cs.scenario;
+      document.getElementById('case-prompt').textContent = cs.prompt;
+      document.getElementById('case-notes').value = '';
+
+      // Reset Rubric Box
+      state.caseRubricOpen = false;
+      document.getElementById('case-rubric-box').classList.add('hidden');
+      document.getElementById('btn-reveal-case').textContent = '🔍 Buka Rubrik Kunci Jawaban';
+
+      document.getElementById('case-rubric-list').innerHTML = cs.rubric.map(point => `<li>${point}</li>`).join('');
+      document.getElementById('case-model-answer').textContent = cs.model;
+
+      const markBtn = document.getElementById('btn-mark-case');
+      const caseKey = `${cs.ch}-${cs.title}`;
+      if (state.masteredCaseIds.has(caseKey)) {
+        markBtn.textContent = '★ Sudah Dipahami';
+        markBtn.disabled = true;
+        markBtn.classList.add('opacity-70');
+      } else {
+        markBtn.textContent = '✓ Tandai Paham (+25 XP)';
+        markBtn.disabled = false;
+        markBtn.classList.remove('opacity-70');
+      }
+    }
+
+    function toggleCaseRubric() {
+      playTone('click');
+      state.caseRubricOpen = !state.caseRubricOpen;
+      const box = document.getElementById('case-rubric-box');
+      const btn = document.getElementById('btn-reveal-case');
+      if (state.caseRubricOpen) {
+        box.classList.remove('hidden');
+        btn.textContent = '🙈 Sembunyikan Rubrik';
+      } else {
+        box.classList.add('hidden');
+        btn.textContent = '🔍 Buka Rubrik Kunci Jawaban';
+      }
+    }
+
+    function markCaseMastered() {
+      const cs = state.filteredCases[state.caseIndex];
+      const caseKey = `${cs.ch}-${cs.title}`;
+      if (!state.masteredCaseIds.has(caseKey)) {
+        playTone('correct');
+        state.masteredCaseIds.add(caseKey);
+        state.score += 25;
+        updateHUD();
+        renderCurrentCase();
+        // Keep rubric open after marking
+        state.caseRubricOpen = true;
+        document.getElementById('case-rubric-box').classList.remove('hidden');
+        document.getElementById('btn-reveal-case').textContent = '🙈 Sembunyikan Rubrik';
+      }
+    }
+
+    function nextCase() {
+      playTone('click');
+      state.caseIndex = (state.caseIndex + 1) % state.filteredCases.length;
+      renderCurrentCase();
+    }
+
+    function prevCase() {
+      playTone('click');
+      state.caseIndex = (state.caseIndex - 1 + state.filteredCases.length) % state.filteredCases.length;
+      renderCurrentCase();
+    }
+
+    // =========================================================================
+    // 8. HUD & STICKER COLLECTION MODAL
+    // =========================================================================
+    function updateHUD() {
+      document.getElementById('hud-score').textContent = state.score;
+      document.getElementById('hud-streak').textContent = `${state.streak}x`;
+
+      const unlockedCount = CHAPTERS.filter(c => (state.masteredPerChapter[c.id] || 0) >= 5).length;
+      document.getElementById('hud-badges-count').textContent = unlockedCount;
+    }
+
+    function openStickersModal() {
+      playTone('click');
+      const grid = document.getElementById('stickers-grid');
+      grid.innerHTML = CHAPTERS.map(c => {
+        const count = state.masteredPerChapter[c.id] || 0;
+        const unlocked = count >= 5;
+        return `
+          <div class="rounded-2xl p-4 border-2 text-center transition ${unlocked ? 'bg-[#FDF3CE] border-[#231F20] shadow-md' : 'bg-white/60 border-[#E2D5B7] opacity-75'}">
+            <div class="text-3xl mb-1.5 ${unlocked ? '' : 'grayscale'}">${c.icon}</div>
+            <div class="text-xs font-extrabold text-[#9E2429]">${c.short}</div>
+            <div class="font-extrabold text-sm text-[#231F20]">${c.badgeName}</div>
+            <div class="text-[11px] text-[#5C5346] mt-0.5">${c.title}</div>
+            <div class="mt-2 inline-block px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${unlocked ? 'bg-[#15803D] text-white' : 'bg-[#E5D6B5] text-[#231F20]'}">
+              ${unlocked ? '★ TERBUKA!' : `${Math.min(count, 5)} / 5 Soal Benar`}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('stickers-modal').classList.remove('hidden');
+    }
+
+    function closeStickersModal() {
+      playTone('click');
+      document.getElementById('stickers-modal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 9. KEYBOARD SHORTCUTS (1-4 / A-D & ENTER)
+    // =========================================================================
+    document.addEventListener('keydown', (e) => {
+      if (state.mode !== 'quiz') return;
+      if (!document.getElementById('stickers-modal').classList.contains('hidden')) return;
+      if (document.getElementById('question-stage').classList.contains('hidden')) return;
+
+      const key = e.key.toLowerCase();
+      if (!state.answeredCurrent) {
+        if (key === '1' || key === 'a') handleAnswer(0);
+        else if (key === '2' || key === 'b') handleAnswer(1);
+        else if (key === '3' || key === 'c') handleAnswer(2);
+        else if (key === '4' || key === 'd') handleAnswer(3);
+      } else if (key === 'enter' || key === ' ') {
+        e.preventDefault();
+        nextQuestion();
+      }
+    });
+
+    window.onload = initApp;
+  </script>
+</body>
+</html>
